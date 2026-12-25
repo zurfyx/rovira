@@ -27,6 +27,7 @@ for (const path of paths) {
     await expect(page.locator('footer').getByRole('heading', { name: 'Contact' })).toHaveCount(1);
     await expect(page.locator('footer')).toContainText('@zurfyx');
     await expect(page.locator('footer')).toContainText('Gerard Rovira Sanchez');
+    await expect(page.locator('footer a[href*="/rovira/tree/"]')).toHaveText(/^[0-9a-f]{7}$/);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(wide, 'scrolls sideways').toBeLessThanOrEqual(0);
     for (const scheme of ['light', 'dark'] as const) {
@@ -98,6 +99,36 @@ test('the side list jumps to the contact links', async ({ page, isMobile }) => {
   await list.getByRole('link', { name: 'Contact' }).click();
   await expect(page.locator('#contact')).toBeInViewport();
   await expect(list.getByRole('link', { name: 'Contact' })).toHaveAttribute('aria-current', 'true');
+});
+
+test('in Safari, the side list has its colour from the start', async ({ playwright, baseURL }, {
+  project,
+}) => {
+  test.skip(project.name !== 'desktop', 'only shown where there is room');
+  const browser = await playwright.webkit.launch({ channel: undefined });
+  const page = await browser.newPage({ baseURL, viewport: { width: 1280, height: 800 } });
+  // Safari fades a colour in from the blue of a plain link, if it may. It shows when the styles come a
+  // moment after the page, as they do anywhere but on this computer.
+  await page.route('**/*.css', async (route) => {
+    await new Promise((r) => setTimeout(r, 300));
+    await route.continue();
+  });
+  await page.addInitScript(() => {
+    const seen = new Set<string>();
+    Object.assign(window, { seen });
+    const look = () => {
+      const link = document.querySelector('.toc a:not([aria-current])');
+      if (link) seen.add(getComputedStyle(link).color);
+      requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  });
+  await page.goto('/');
+  await expect(page.locator('.toc a').first()).toHaveAttribute('aria-current', 'true');
+  await page.waitForTimeout(400);
+  const seen = await page.evaluate(() => [...(window as unknown as { seen: Set<string> }).seen]);
+  expect(seen).toEqual(['rgb(102, 106, 114)']);
+  await browser.close();
 });
 
 test('the map travels to the place being read', async ({ page }) => {

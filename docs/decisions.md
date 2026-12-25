@@ -11,6 +11,9 @@ site.
 Nothing is pulled in automatically, such as stars, releases or commits. Those go stale or fill the page
 with noise. What is here was chosen.
 
+The one exception is the last line of every page, which says which commit the page was built from and links
+to the code as it was then. It is small, and anyone curious can see how the site is made.
+
 ## Every page has a Markdown version
 
 `/projects.md` holds the same text as `/projects`, and each page links to its own. Agents that fetch

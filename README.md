@@ -30,6 +30,8 @@ pnpm build && pnpm preview  # the built site, as Cloudflare serves it
 | `pnpm dots`    | Rebuilds the map's dots from Natural Earth's coastlines                   |
 | `pnpm answers` | Recounts the Stack Overflow answers in each topic, and works out the rank |
 
+One of the browser tests needs Safari's engine: `pnpm exec playwright install webkit`.
+
 Pushing runs `pnpm private` and `pnpm verify` first. The private words are one per line in
 `~/.config/private-words.txt`, and never in this repository: a list of them here would publish them.
 Without that file the check says it was skipped.

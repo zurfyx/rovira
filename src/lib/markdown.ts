@@ -21,6 +21,7 @@ import {
   writing,
   years,
 } from '../content/site.ts';
+import { source } from './source.ts';
 import { at } from './work.ts';
 
 const absolute = (href: string) => (href.startsWith('/') ? ORIGIN + href : href);
@@ -66,7 +67,12 @@ const answerLines = answers.topics.map((t) =>
     t.picks.map((p) => `- ${link(p.title, answerUrl(p.id))}`).join('\n'),
   ),
 );
-const contacts = join('## Contact', findMe, `Full name: ${person.fullName}.`);
+const contacts = join(
+  '## Contact',
+  findMe,
+  `Full name: ${person.fullName}.`,
+  `Source code of this site: [${source.name}](${source.url}), ${source.date}.`,
+);
 
 const bodies: Record<PageId, () => string> = {
   home: () =>

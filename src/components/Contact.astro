@@ -1,6 +1,7 @@
 ---
 import { findMe, person } from '../content/site.ts';
 import { html } from '../lib/rich.ts';
+import { source } from '../lib/source.ts';
 
 type Props = { markdown: string };
 const links = html(findMe).replaceAll('<a ', '<a rel="me" ');
@@ -12,5 +13,11 @@ const links = html(findMe).replaceAll('<a ', '<a rel="me" ');
 </section>
 <p class="small">
   <span>{person.fullName}</span>
-  <a href={Astro.props.markdown}>This page as Markdown</a>
+  <span>
+    <a href={Astro.props.markdown}>This page as Markdown</a> ·{' '}
+    <a href={source.url} aria-label={`Source code, ${source.name}`}>
+      {source.name}
+    </a>
+    , {source.date}
+  </span>
 </p>
