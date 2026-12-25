@@ -7,6 +7,8 @@
   "routes": [{ "pattern": "rovira.sh/*", "zone_name": "rovira.sh" }],
   "workers_dev": false,
   "preview_urls": true,
+  // Every branch gets its own preview.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "html_handling": "drop-trailing-slash",
