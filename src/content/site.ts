@@ -16,6 +16,8 @@ export const person = {
     'I’m a staff front-end engineer at [Meta](/work) in New York, focused on web infrastructure.',
     'On the side, I build open source for fun.',
   ],
+  /** The intro, on the picture shown when a link is shared. After changing it: pnpm images */
+  card: 'Staff front-end engineer at Meta in New York, focused on web infrastructure.',
 };
 
 export const contact = [
@@ -756,7 +758,7 @@ export const pages = {
   home: {
     path: '/',
     name: 'Home',
-    title: 'Gerard Rovira (@zurfyx), staff front-end engineer at Meta',
+    title: 'Gerard Rovira (@zurfyx)',
     description: person.description,
   },
   work: {

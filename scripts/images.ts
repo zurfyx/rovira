@@ -21,7 +21,7 @@ async function shoot(path: string, width: number, height: number, body: string, 
 const card = `
   body { padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between; }
   h1 { margin: 0; font-weight: 700; letter-spacing: -.055em; line-height: .98; text-wrap: balance; }
-  p { margin: 0; font-size: 34px; line-height: 1.4; color: #666a72; letter-spacing: -.01em; }
+  p { margin: 0; max-width: 760px; font-size: 34px; line-height: 1.4; color: #666a72; letter-spacing: -.01em; }
   b { color: #0b7048; font-weight: 600; }
   div { display: flex; justify-content: space-between; align-items: flex-end; }
   img { width: 184px; border-radius: 50%; }`;
@@ -31,7 +31,7 @@ await Promise.all([
     'public/og.png',
     1200,
     630,
-    `<h1>${person.name}</h1><div><p>Staff front-end engineer at Meta in New York,<br>focused on web infrastructure.</p>${face}</div>`,
+    `<h1>${person.name}</h1><div><p>${person.card}</p>${face}</div>`,
     `${card} h1 { font-size: 172px; margin-left: -10px; white-space: nowrap; }`,
   ),
   shoot(
