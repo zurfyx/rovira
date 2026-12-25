@@ -12,8 +12,8 @@ says what.
 - **One accent, green, for what is next or where you are.** Everything else is ink on paper. Colours
   are the tokens at the top of `src/styles/global.css`, and the dark ones are chosen, not inverted.
 - **Motion answers the reader.** The globe moves with the scroll. A title you click travels to its
-  place on the next page. Nothing moves by itself, and all of it stops for people who ask for less
-  motion.
+  place on the next page, wherever it leads, and the menu only fades. Nothing moves by itself, and all
+  of it stops for people who ask for less motion.
 - **Pictures show the product.** Real screenshots, light and dark.
 - **Every project gets the same entry.** What has no good screenshot gets a drawing of what it does, in
   the map's dots and rings. Projects are never nested in one another.
@@ -25,6 +25,22 @@ only where the company changes. With no room for the column, each row says the c
 
 On a phone the margin moves above its row, the side list goes away, and the globe stays at the top while
 the text passes under it.
+
+## Parts
+
+Pages are put together from these, in `src/components/`. A page only writes its own markup for what no
+other page has, such as the globe.
+
+| To show                                    | Use       |
+| ------------------------------------------ | --------- |
+| The title of a page                        | `Title`   |
+| The frame of a page, and its side list     | `Columns` |
+| A row of a ruled list, with its margin     | `Row`     |
+| A title with what it is about, in any list | `Item`    |
+| What a project looks like                  | `Figure`  |
+
+`public/transitions.js` finds where a title travels to: the heading of what the link points to. A new page
+needs nothing for it.
 
 ## Features, highlights and lines
 

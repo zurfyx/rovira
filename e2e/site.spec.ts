@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 const paths = [
   '/',
@@ -120,6 +120,48 @@ test('a project opens in its place on the projects page', async ({ page }) => {
   await page.getByRole('link', { name: 'agentbox' }).click();
   await expect(page).toHaveURL(/\/projects#agentbox$/);
   await expect(page.locator('#agentbox h2')).toBeInViewport();
+});
+
+/** Whether a title travelled into the page now open: the browser animates its old and its new place. */
+const watchTravel = (page: Page) =>
+  page.addInitScript(() =>
+    addEventListener('pagereveal', async (e) => {
+      const travelling = e.viewTransition?.ready.then(() => {
+        const moving = document
+          .getAnimations()
+          .map((a) => (a.effect as KeyframeEffect | null)?.pseudoElement);
+        return ['old', 'new'].every((side) => moving.includes(`::view-transition-${side}(item)`));
+      });
+      document.documentElement.dataset.travelled = String((await travelling) ?? 'no transition');
+    }),
+  );
+
+for (const path of paths) {
+  test(`every title clicked on ${path} travels to its place`, async ({ page }, { project }) => {
+    test.skip(project.name !== 'desktop', 'the same on every width');
+    await watchTravel(page);
+    await page.goto(path);
+    const titles = page.locator('main h3 a[href^="/"], main td a[href^="/"]');
+    const links = await titles.evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+    for (const href of new Set(links)) {
+      if (new URL(href, page.url()).pathname === path) continue;
+      await page.goto(path);
+      await titles
+        .and(page.locator(`[href="${href}"]`))
+        .first()
+        .click();
+      await expect(page).toHaveURL(href);
+      await expect(page.locator('html'), href).toHaveAttribute('data-travelled', 'true');
+    }
+  });
+}
+
+test('a page opened from the menu fades in, and no title travels', async ({ page }) => {
+  await watchTravel(page);
+  await page.goto('/work');
+  await page.locator('header').getByRole('link', { name: 'Talks' }).click();
+  await expect(page).toHaveURL('/talks');
+  await expect(page.locator('html')).toHaveAttribute('data-travelled', 'false');
 });
 
 test('Markdown, llms.txt, headers and the missing page', async ({ request }) => {

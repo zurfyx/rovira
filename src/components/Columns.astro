@@ -1,0 +1,20 @@
+---
+// The frame of a page. With `toc`, wide screens list the page's sections beside what is in the default
+// slot, and what goes above that list is in the `top` slot.
+import Toc from './Toc.astro';
+
+type Props = { toc?: { id: string; name: string }[] };
+const { toc } = Astro.props;
+---
+
+<div class="cols">
+  {Astro.slots.has('top') && (
+    <div class="col">
+      <slot name="top" />
+    </div>
+  )}
+  <div class="col">
+    <slot />
+  </div>
+  {toc && <Toc items={toc} />}
+</div>

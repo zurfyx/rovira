@@ -1,18 +1,18 @@
 ---
+import Columns from '../components/Columns.astro';
 import Item from '../components/Item.astro';
 import Merge from '../components/Merge.astro';
-import Toc from '../components/Toc.astro';
+import Row from '../components/Row.astro';
+import Title from '../components/Title.astro';
 import { person, talk } from '../content/site.ts';
 import Page from '../layouts/Page.astro';
 import '../styles/talks.css';
-
-const heading = talk.title.replace('real-time', '<span class="nb">real-time</span>');
 ---
 
 <Page id="fosdem">
-  <div class="cols">
-    <div class="col">
-      <h1 class="long" data-item set:html={heading} />
+  <Columns toc={[{ id: 'demo', name: 'The problem' }, ...talk.sections]}>
+    <Fragment slot="top">
+      <Title text={talk.title} size="long" />
       <p class="lead">
         A talk by {person.name} at {talk.event} in {talk.city}.<br />
         {talk.when}.
@@ -23,37 +23,31 @@ const heading = talk.title.replace('real-time', '<span class="nb">real-time</spa
           <a href={l.url} set:text={l.name} />
         ))}
       </p>
+    </Fragment>
+    <section class="demo" id="demo">
+      <h2>The problem</h2>
+      <p>{talk.problem}</p>
+      <p>
+        One small example: someone presses Enter at the same moment that someone else types a word.
+        Tap any gap to change where.
+      </p>
+      <Merge
+        text="The meeting moves to Thursday because the room is booked."
+        enter={5}
+        type={7}
+        word="small"
+      />
+    </section>
+    <div class="list">
+      {talk.sections.map((s) => (
+        <Row title={s.name} id={s.id}>
+          {s.items.map((i) => (
+            <li>
+              <Item item={i} />
+            </li>
+          ))}
+        </Row>
+      ))}
     </div>
-    <div class="col">
-      <section class="demo" id="demo">
-        <h2>The problem</h2>
-        <p>{talk.problem}</p>
-        <p>
-          One small example: someone presses Enter at the same moment that someone else types a
-          word. Tap any gap to change where.
-        </p>
-        <Merge
-          text="The meeting moves to Thursday because the room is booked."
-          enter={5}
-          type={7}
-          word="small"
-        />
-      </section>
-      <div class="list">
-        {talk.sections.map((s) => (
-          <section class="row" id={s.id}>
-            <h2>{s.name}</h2>
-            <ul>
-              {s.items.map((i) => (
-                <li>
-                  <Item item={i} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </div>
-    <Toc items={[{ id: 'demo', name: 'The problem' }, ...talk.sections]} />
-  </div>
+  </Columns>
 </Page>
