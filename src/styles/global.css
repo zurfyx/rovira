@@ -1,11 +1,12 @@
 /* One ruled list on every page: a narrow margin says when, the wide column says what. */
 @font-face {
-  font-family: Inter;
-  src: url('../assets/inter.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: Figtree;
+  src: url('../assets/figtree.woff2') format('woff2');
+  font-weight: 300 900;
   font-display: swap;
+  size-adjust: 107%;
 }
-/* The title of a page, and nothing else. Its letters are made as tall as Inter's. */
+/* The title of a page, and nothing else. Both fonts are drawn small, so both are enlarged a little. */
 @font-face {
   font-family: 'Funnel Display';
   src: url('../assets/funnel-display.woff2') format('woff2');
@@ -42,7 +43,7 @@ body {
   background: var(--paper);
   color: var(--text);
   font:
-    400 1rem/1.6 Inter,
+    400 1rem/1.6 Figtree,
     system-ui,
     sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -146,7 +147,7 @@ ol {
 /* The name is exactly as wide as the list under it. Other pages open with a sentence. */
 h1 {
   color: var(--ink);
-  font-family: 'Funnel Display', Inter, system-ui, sans-serif;
+  font-family: 'Funnel Display', Figtree, system-ui, sans-serif;
   font-size: 14.3cqi;
   line-height: 0.95;
   font-weight: 700;
@@ -359,7 +360,7 @@ footer {
   gap: 0 1.5rem;
   margin-top: clamp(3rem, 8vw, 4.5rem);
   color: var(--quiet);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
 }
 .small > * {
   padding: 0.25rem 0;

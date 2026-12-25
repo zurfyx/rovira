@@ -55,15 +55,16 @@ The site is about a person, so its icon is my face: the same photo as on GitHub,
 the pictures shown when a link is shared. It keeps the shoulders and some sky. A crop of only the face was
 tried and was too close. To change it, replace `src/assets/face.jpg` and run `pnpm images`.
 
-## A title font, and Inter for the rest
+## Funnel Display for titles, Figtree for the rest
 
-Inter is easy to read and is everywhere, so it says little at the size of a name. About 45 open fonts were
-compared, and the best ten or so tried on the real pages. Funnel Display has small feet and notches on letters like a, d and r, which are half
-of my name, and it stays plain enough for a page this simple.
+The site began in Inter, which is easy to read and is everywhere, so it said little at the size of a name.
+About 45 open fonts were compared, and the best ten or so tried on the real pages. Funnel Display has small
+feet and notches on letters like a, d and r, which are half of my name, and it stays plain enough for a page
+this simple.
 
 It is only for page titles. On the small titles in lists the feet looked like stray dots, and on the
-projects alone it looked like a mistake. Funnel Sans, Figtree, Geist and Schibsted Grotesk were tried for the
-text, and Inter stayed.
+projects alone it looked like a mistake. Figtree's round letters go with it, and read well in long lines.
+Inter, Funnel Sans, Geist and Schibsted Grotesk were tried there too.
 
 Words that travel between pages change font on the way, so they do it while they are small. Both fonts are
 under the Open Font License, in `src/assets/OFL.txt`.

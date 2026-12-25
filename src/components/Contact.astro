@@ -14,10 +14,9 @@ const links = html(findMe).replaceAll('<a ', '<a rel="me" ');
 <p class="small">
   <span>{person.fullName}</span>
   <span>
-    <a href={Astro.props.markdown}>This page as Markdown</a> ·{' '}
+    <a href={Astro.props.markdown}>Markdown</a> ·{' '}
     <a href={source.url} aria-label={`Source code, ${source.name}`}>
       {source.name}
     </a>
-    , {source.date}
   </span>
 </p>
