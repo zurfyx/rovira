@@ -1,5 +1,8 @@
 ---
+import Columns from '../components/Columns.astro';
 import Item from '../components/Item.astro';
+import Row from '../components/Row.astro';
+import Title from '../components/Title.astro';
 import { answers, pages, writing } from '../content/site.ts';
 import Page from '../layouts/Page.astro';
 
@@ -8,36 +11,25 @@ const so = pages['stack-overflow'];
 ---
 
 <Page id="writing">
-  <div class="cols">
-    <div class="col">
-      <h1 class="say">{pages.writing.heading}</h1>
-      <div class="list">
-        {years.map((year) => (
-          <section class="row">
-            <h2>{year}</h2>
-            <ul>
-              {writing
-                .filter((w) => w.year === year)
-                .map((w) => (
-                  <li>
-                    <Item item={w} />
-                  </li>
-                ))}
-            </ul>
-          </section>
-        ))}
-        <section class="row">
-          <h2>Answers</h2>
-          <ul>
-            <li>
-              <h3>
-                <a href={so.path}>{so.name}</a>
-              </h3>
-              <p>{answers.short}</p>
-            </li>
-          </ul>
-        </section>
-      </div>
+  <Columns>
+    <Title text={pages.writing.heading} />
+    <div class="list">
+      {years.map((year) => (
+        <Row title={year}>
+          {writing
+            .filter((w) => w.year === year)
+            .map((w) => (
+              <li>
+                <Item item={w} />
+              </li>
+            ))}
+        </Row>
+      ))}
+      <Row title="Answers">
+        <li>
+          <Item item={{ title: so.name, href: so.path, text: answers.short }} />
+        </li>
+      </Row>
     </div>
-  </div>
+  </Columns>
 </Page>

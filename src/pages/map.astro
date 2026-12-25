@@ -1,5 +1,6 @@
 ---
 import Item from '../components/Item.astro';
+import Title from '../components/Title.astro';
 import { newest, pages, places } from '../content/site.ts';
 import Page from '../layouts/Page.astro';
 import '../styles/map.css';
@@ -18,7 +19,7 @@ const visits = places.toReversed();
 <Page id="map" class="map-page">
   <div class="map">
     <div class="intro">
-      <h1 class="say">{pages.map.heading}</h1>
+      <Title text={pages.map.heading} />
       <p class="lead">{pages.map.lead}</p>
     </div>
     <nav class="sky" aria-label="Places">

@@ -1,0 +1,13 @@
+---
+// The title of a page. The home page's is the name, as wide as the list under it.
+type Props = { text: string; size?: 'name' | 'long' };
+const { text, size = 'say' } = Astro.props;
+// A line never breaks inside this word.
+const [before, after] = text.split('real-time');
+---
+
+<h1 class={size}>
+  {before}
+  {after !== undefined && <span class="nb">real-time</span>}
+  {after}
+</h1>

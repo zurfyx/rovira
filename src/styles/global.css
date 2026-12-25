@@ -185,6 +185,10 @@ h1.long {
 .row > ul > li + li {
   margin-top: 1rem;
 }
+/* A link to an item lands where a link to its row does. */
+.row li[id] {
+  scroll-margin-top: 2.125rem;
+}
 /* Features get more room. */
 .row li.feature:not(:first-child) {
   margin-top: 2.5rem;
@@ -366,7 +370,7 @@ h1.name,
   padding: 0.3em 0;
 }
 h3,
-h1[data-item],
+main h1,
 [data-travels] {
   width: fit-content;
 }

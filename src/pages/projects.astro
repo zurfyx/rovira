@@ -1,4 +1,5 @@
 ---
+import Title from '../components/Title.astro';
 import Figure from '../components/Figure.astro';
 import Parts from '../components/Parts.astro';
 import { more, pages, projects } from '../content/site.ts';
@@ -10,10 +11,10 @@ const sizes = '(min-width: 1060px) 588px, (min-width: 860px) 58vw, 100vw';
 ---
 
 <Page id="projects">
-  <h1 class="say">{pages.projects.heading}</h1>
+  <Title text={pages.projects.heading} />
   <div class="work">
     {projects.map((p, i) => (
-      <article class="project" id={p.id} data-item>
+      <article class="project" id={p.id}>
         <div>
           <h2>{p.name}</h2>
           <p class="when" set:html={html(p.when)} />

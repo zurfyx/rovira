@@ -8,7 +8,7 @@ type Props = { items: typeof more.items };
 
 <ul class="parts">
   {Astro.props.items.map((p) => (
-    <li id={p.id} data-item>
+    <li id={p.id}>
       <Item item={{ title: p.name, text: p.text, href: p.source }} />
     </li>
   ))}

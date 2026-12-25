@@ -1,54 +1,54 @@
 ---
+import Columns from '../components/Columns.astro';
+import Title from '../components/Title.astro';
 import { pages, talk, videos } from '../content/site.ts';
 import Page from '../layouts/Page.astro';
 import '../styles/talks.css';
 ---
 
 <Page id="talks">
-  <div class="cols">
-    <div class="col">
-      <h1 class="say">{pages.talks.heading}</h1>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Talk</th>
-            <th scope="col">Date</th>
-            <th scope="col">Where</th>
-          </tr>
-        </thead>
-        <tbody>
+  <Columns>
+    <Title text={pages.talks.heading} />
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Talk</th>
+          <th scope="col">Date</th>
+          <th scope="col">Where</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>{talk.event}</strong>
+            <span class="soon">Next</span>
+            <p>
+              <a href={pages.fosdem.path} data-travels>
+                {talk.title}
+              </a>
+            </p>
+          </td>
+          <td class="nb">
+            <time datetime={talk.start}>{talk.date}</time>
+          </td>
+          <td>{talk.city}</td>
+        </tr>
+        {videos.map((v) => (
           <tr>
             <td>
-              <strong>{talk.event}</strong>
-              <span class="soon">Next</span>
+              <strong>{v.event}</strong>
               <p>
-                <a href={pages.fosdem.path} data-travels>
-                  {talk.title}
-                </a>
+                <a href={v.url}>{v.title}</a>
               </p>
+              <p>{v.text}</p>
             </td>
             <td class="nb">
-              <time datetime={talk.start}>{talk.date}</time>
+              <time datetime={v.published.slice(0, 7)}>{v.date}</time>
             </td>
-            <td>{talk.city}</td>
+            <td>{v.where}</td>
           </tr>
-          {videos.map((v) => (
-            <tr>
-              <td>
-                <strong>{v.event}</strong>
-                <p>
-                  <a href={v.url}>{v.title}</a>
-                </p>
-                <p>{v.text}</p>
-              </td>
-              <td class="nb">
-                <time datetime={v.published.slice(0, 7)}>{v.date}</time>
-              </td>
-              <td>{v.where}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </div>
+        ))}
+      </tbody>
+    </table>
+  </Columns>
 </Page>

@@ -1,0 +1,12 @@
+---
+// One row of a ruled list: the margin says when, or what kind, and the items go beside it.
+type Props = { title: string; id?: string; next?: boolean };
+const { title, id, next = false } = Astro.props;
+---
+
+<section class="row" id={id}>
+  <h2 class:list={{ next }}>{title}</h2>
+  <ul>
+    <slot />
+  </ul>
+</section>
