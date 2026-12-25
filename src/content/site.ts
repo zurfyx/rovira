@@ -537,6 +537,13 @@ export type Event = Item & {
   then?: string;
 };
 
+/** The university's page about the graduation of 2017. */
+const GRADUATION =
+  'https://www.eps.udl.cat/ca/info_per/alumnes/orles-academiques/orles-curs-2016-17/';
+/** Its award for the best record of each degree, scrolled to the line that says so. */
+const TOP_OF_CLASS =
+  'https://www.udl.cat/ca/serveis/oficina/Noticies/The-UdL-recognizes-the-excellence-of-professors-Eduardo-Blanco-and-Gabriel-Perez/#:~:text=Premis%20Extraordinaris%20de%20M%C3%A0ster,Gerard%20Rovira';
+
 // Written oldest first, shown newest first: the home page and the map read it from the end.
 export const events: Event[] = [
   {
@@ -587,7 +594,14 @@ export const events: Event[] = [
     text: 'A table of contents, a modal, a dropdown, and a starter kit for publishing your own.',
     href: '/projects#angular',
   },
-
+  {
+    year: '2017',
+    place: 'lleida',
+    title: 'Degree in Computer Engineering',
+    short: 'Universitat de Lleida',
+    text: 'Universitat de Lleida.',
+    href: GRADUATION,
+  },
   {
     year: '2017',
     place: 'lleida',
@@ -638,6 +652,14 @@ export const events: Event[] = [
     short: 'Our booth in Amsterdam',
     text: 'At our booth in the Future Zone. I had built the front end of the Rights Management Service.',
     href: 'https://www.invid-project.eu/a-wrap-up-of-the-invid-presence-at-ibc-2018/',
+  },
+  {
+    year: '2019',
+    place: 'lleida',
+    title: 'Master’s in Computer Engineering',
+    short: 'Universitat de Lleida, top of the class',
+    text: 'Universitat de Lleida, top of the class.',
+    href: TOP_OF_CLASS,
   },
   {
     year: '2019',
