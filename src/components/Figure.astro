@@ -1,0 +1,17 @@
+---
+// What a project looks like: a screenshot, or a drawing of what it does.
+import Beacon from './Beacon.astro';
+import Screens from './Screens.astro';
+import Shot from './Shot.astro';
+
+type Props = { id: string; sizes: string; eager?: boolean };
+const { id, ...rest } = Astro.props;
+---
+
+{id === 'eddystone-web-bluetooth' ? (
+  <Beacon />
+) : id === 'liquid-galaxy-api' ? (
+  <Screens />
+) : (
+  <Shot id={id} {...rest} />
+)}

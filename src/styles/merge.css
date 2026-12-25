@@ -1,0 +1,170 @@
+/* The figure on the FOSDEM page. Two colours, used only for who did what. */
+.merge {
+  --one: #cfe0ff;
+  --one-ink: #123a94;
+  --two: #ffe38a;
+  --two-ink: #4d3a00;
+  --rule: #d8dce3;
+  --soft: #f5f7fa;
+}
+.merge .doc {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1rem 1.125rem;
+  background: var(--paper);
+  min-height: 7.2rem;
+}
+.merge .doc p {
+  margin: 0 0 0.35em;
+  max-width: none;
+}
+.merge .doc p:last-child {
+  margin: 0;
+}
+.merge .pair {
+  display: grid;
+  gap: 1.25rem 1.5rem;
+}
+.merge .who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 2.4rem;
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+.merge .who input {
+  font: inherit;
+  font-weight: 400;
+  width: 6.5rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #8b93a1;
+  border-radius: 4px;
+  background: var(--two);
+  color: var(--two-ink);
+}
+.merge .pick {
+  line-height: 2.1;
+}
+.merge .gap {
+  font: inherit;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0.1em 0.24em;
+  margin: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  min-width: 0.95em;
+  min-height: 1.5em;
+  vertical-align: middle;
+  line-height: 1.4;
+  position: relative;
+}
+.merge .gap::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0.28em;
+  bottom: 0.28em;
+  border-left: 2px dotted #6f7a8c;
+}
+.merge .gap::after {
+  content: '';
+  position: absolute;
+  inset: -0.3em -0.3em;
+}
+.merge .gap:hover::before {
+  border-left-style: solid;
+  opacity: 1;
+}
+.merge .gap[aria-pressed='true']::before {
+  display: none;
+}
+.merge .gap[aria-pressed='true'] {
+  padding: 0 0.4em;
+  margin: 0 0.2em;
+  vertical-align: baseline;
+}
+.merge [data-enter-at] .gap[aria-pressed='true'] {
+  background: var(--one);
+  color: var(--one-ink);
+}
+.merge [data-type-at] .gap[aria-pressed='true'],
+.merge mark {
+  background: var(--two);
+  color: var(--two-ink);
+  border-radius: 3px;
+}
+.merge mark {
+  padding: 0.05em 0;
+}
+.merge h3 {
+  font-size: 1.0625rem;
+  margin: 0 0 0.15rem;
+}
+.merge .how {
+  margin: 0 0 0.6rem;
+  color: var(--quiet);
+}
+.merge .stored {
+  font:
+    400 0.8125rem/1.7 ui-monospace,
+    'SF Mono',
+    Menlo,
+    monospace;
+  margin: 0.6rem 0 0;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.merge .stored b {
+  background: var(--one);
+  color: var(--one-ink);
+  border-radius: 3px;
+  padding: 0 0.3em;
+  margin: 0 0.15em;
+  font-weight: 600;
+}
+.merge .stored del {
+  text-decoration-thickness: 1px;
+}
+.merge .stored .plus {
+  font-weight: 700;
+}
+.merge .wrote {
+  margin: 0.35rem 0 0;
+  font-size: 0.9375rem;
+}
+.merge .verdict {
+  margin: 1.25rem 0 0;
+  font-weight: 500;
+  min-height: 3.2em;
+  max-width: 44rem;
+}
+.merge .results {
+  margin-top: 1.75rem;
+}
+@media (min-width: 760px) {
+  .merge .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  .merge .verdict {
+    min-height: 1.6em;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .merge {
+    --one: #1f3f86;
+    --one-ink: #dfe9ff;
+    --two: #6a5200;
+    --two-ink: #fff0c2;
+    --rule: #333a45;
+  }
+}
+.merge .word {
+  white-space: nowrap;
+}

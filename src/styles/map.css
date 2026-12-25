@@ -1,0 +1,163 @@
+/* The map: a globe behind the page, and one screen of text for each place. */
+.map-page {
+  position: relative;
+}
+.map h1 {
+  max-width: 12ch;
+}
+.sky a {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.5rem;
+  white-space: nowrap;
+}
+.sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sky a[hidden] {
+  display: none;
+}
+.sky a span {
+  position: absolute;
+  padding: 0 0.375rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  translate: var(--dx, 0.75rem) var(--dy, -50%);
+}
+.sky a.left span {
+  translate: calc(-100% - 0.75rem) var(--dy, -50%);
+}
+.sky a[aria-current] span {
+  color: var(--next);
+  font-weight: 650;
+}
+@media (hover: hover) {
+  .sky a:hover span {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+.stop h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+.stop > div > p {
+  color: var(--quiet);
+  margin: 0.5rem 0 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.stop li {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+}
+.stop li + li {
+  margin-top: 0.75rem;
+}
+.stop li > span {
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 900px) {
+  .sky {
+    position: fixed;
+    inset: 0;
+  }
+  .sky > div {
+    position: absolute;
+    inset: 0;
+    mask:
+      linear-gradient(90deg, transparent 43%, #000 62%),
+      linear-gradient(transparent 3.5rem, #000 9rem);
+    mask-composite: intersect;
+  }
+  .map > *:not(.sky),
+  .map-page > header,
+  .map-page > footer {
+    position: relative;
+  }
+  /* Keeps the last link off the dots. */
+  .map-page .small {
+    justify-content: flex-start;
+  }
+  .map .intro {
+    min-height: calc(100svh - 5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 5rem;
+  }
+  .map h1 {
+    margin-top: 0;
+  }
+  .map .intro .lead {
+    max-width: 24rem;
+  }
+  .map .stops,
+  .map .intro {
+    pointer-events: none;
+  }
+  .stop > div,
+  .map .intro > * {
+    pointer-events: auto;
+  }
+  .stop {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+  }
+  .stop > div {
+    width: 25rem;
+    padding: 3rem 0;
+  }
+}
+@media (max-width: 899.98px) {
+  .sky {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 44svh;
+    margin: 1.5rem -1.25rem 0;
+    background: linear-gradient(var(--paper) 88%, transparent);
+    overflow: hidden;
+  }
+  .sky > div {
+    position: absolute;
+    inset: 0;
+    mask: linear-gradient(#000 76%, transparent 94%);
+  }
+  .stop {
+    min-height: 62svh;
+    padding: 1.5rem 0 2.5rem;
+    scroll-margin-top: 44svh;
+  }
+  .stop:last-child {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+}
+@media (scripting: none) {
+  .sky {
+    display: none;
+  }
+  .stop {
+    min-height: 0;
+  }
+}
+.sky a.up {
+  --dy: -90%;
+}
+.sky a.down {
+  --dy: -8%;
+}

@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import font from '../assets/inter.woff2?url';
+import Contact from '../components/Contact.astro';
+import { contact, ORIGIN, type PageId, pages, person } from '../content/site.ts';
+import { mdPath } from '../lib/markdown.ts';
+import { schema } from '../lib/schema.ts';
+
+type Props = { id: PageId; class?: string };
+const { id, class: className } = Astro.props;
+const page = pages[id];
+const url = ORIGIN + page.path;
+const image = `${ORIGIN}/${id === 'fosdem' ? 'og-fosdem' : 'og'}.png`;
+const nav = [
+  pages.work,
+  pages.projects,
+  pages.writing,
+  pages.talks,
+  pages.map,
+  { path: '/llms.txt', name: 'llms.txt' },
+];
+// Pages that belong to another one.
+const parents: Partial<Record<PageId, PageId>> = { fosdem: 'talks', 'stack-overflow': 'writing' };
+const current = pages[parents[id] ?? id].path;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" type="text/markdown" href={mdPath(id)} title="This page as Markdown" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content={id === 'home' ? 'profile' : 'website'} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <link rel="expect" href="#end" blocking="render" />
+    <script is:inline src="/transitions.js"></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema[id])} />
+  </head>
+  <body>
+    <div class:list={['page', className]}>
+      <header>
+        <nav class="top" aria-label="Site">
+          {id === 'home' ? (
+            <a class="handle" rel="me" href={contact[0].url}>
+              {person.handle}
+            </a>
+          ) : (
+            <a class="me" href="/">
+              <span>{person.name}</span>
+            </a>
+          )}
+          <span class="gap"></span>
+          {nav.map((n) => (
+            <a href={n.path} aria-current={n.path === current ? 'page' : undefined}>
+              {n.name}
+            </a>
+          ))}
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer id="end">
+        <Contact markdown={mdPath(id)} />
+      </footer>
+    </div>
+  </body>
+</html>

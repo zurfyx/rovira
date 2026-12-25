@@ -1,0 +1,50 @@
+---
+// A Liquid Galaxy: one view of the Earth across five tall screens. The Earth is the map page's.
+import '../styles/figures.css';
+import { places } from '../content/site.ts';
+import { land, spot } from '../lib/globe.ts';
+
+const [W, H] = [640, 360];
+// Far enough east for every screen to have land on it.
+const centre = { lon: 17, lat: 43 };
+const zoom = 560;
+const lleida = spot(
+  places.find((p) => p.id === 'lleida')!,
+  centre,
+  zoom,
+  W,
+  H,
+);
+// How far the left and right edge of each screen sits from the top and bottom.
+const edges = [
+  [30, 44],
+  [47, 55],
+  [57, 57],
+  [55, 47],
+  [44, 30],
+];
+const [wide, gap, left] = [112, 12, 16];
+const screens = edges.map(([a, b], i) => {
+  const x = left + i * (wide + gap);
+  return `M${x} ${a}L${x + wide} ${b}V${H - b}L${x} ${H - a}Z`;
+});
+---
+
+<svg
+  class="figure screens"
+  viewBox={`0 0 ${W} ${H}`}
+  role="img"
+  aria-label="One view of Europe across five tall screens, with Lleida marked"
+>
+  <clipPath id="screens">
+    <path d={screens.join('')}></path>
+  </clipPath>
+  <g clip-path="url(#screens)">
+    <path class="land" d={land(centre, zoom, W, H)}></path>
+    {[1, 2, 3, 4, 5].map((i) => (
+      <circle class="ring" cx={lleida.x} cy={lleida.y} r={i * 17} />
+    ))}
+    <circle class="here" cx={lleida.x} cy={lleida.y} r="5"></circle>
+  </g>
+  <path class="edge" d={screens.join('')}></path>
+</svg>

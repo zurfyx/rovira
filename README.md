@@ -1,0 +1,38 @@
+# rovira.sh
+
+The personal site of Gerard Rovira: [rovira.sh](https://rovira.sh).
+
+It is a static site made with [Astro](https://astro.build), served as files by Cloudflare. All the
+text lives in one file, [`src/content/site.ts`](src/content/site.ts). The pages, a Markdown version
+of each page and `llms.txt` are made from it.
+
+## Develop
+
+Node 24 and pnpm (the version in `package.json`).
+
+```bash
+pnpm install
+pnpm dev                    # http://localhost:4321
+pnpm build && pnpm preview  # the built site, as Cloudflare serves it
+```
+
+| Command        | What it does                                                              |
+| -------------- | ------------------------------------------------------------------------- |
+| `pnpm check`   | Checks the types                                                          |
+| `pnpm test`    | Tests the content and the figure's merge                                  |
+| `pnpm build`   | Builds the site into `dist/`                                              |
+| `pnpm e2e`     | Tests the built site in Chrome: links, accessibility, widths, the map     |
+| `pnpm format`  | Formats every file                                                        |
+| `pnpm images`  | Redraws the share pictures and the phone icon                             |
+| `pnpm dots`    | Rebuilds the map's dots from Natural Earth's coastlines                   |
+| `pnpm answers` | Recounts the Stack Overflow answers in each topic, and works out the rank |
+
+## Change the site
+
+- **Add an event:** add it to `events` in `src/content/site.ts`, oldest first. The home page and
+  the map both show it. `docs/design.md` says how much room it gets.
+- **Add a project:** add it to `projects`, and its picture to `src/assets/projects/` as
+  `<id>-light.jpg`, with `<id>-dark.jpg` if it has a dark version.
+- **Add a place:** add it to `places`, oldest first.
+
+Why the site is the way it is: [design](docs/design.md) and [decisions](docs/decisions.md).

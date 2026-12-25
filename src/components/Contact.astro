@@ -1,0 +1,16 @@
+---
+import { findMe, person } from '../content/site.ts';
+import { html } from '../lib/rich.ts';
+
+type Props = { markdown: string };
+const links = html(findMe).replaceAll('<a ', '<a rel="me" ');
+---
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p class="lead" set:html={links} />
+</section>
+<p class="small">
+  <span>{person.fullName}</span>
+  <a href={Astro.props.markdown}>This page as Markdown</a>
+</p>

@@ -1,0 +1,45 @@
+---
+import Item from '../components/Item.astro';
+import { companies, type Job, pages, work } from '../content/site.ts';
+import Page from '../layouts/Page.astro';
+import { at } from '../lib/work.ts';
+import '../styles/work.css';
+
+// Jobs in a row at the same company share its name.
+const stays: Job[][] = [];
+for (const job of work) {
+  const last = stays.at(-1);
+  if (last?.[0].company === job.company) last.push(job);
+  else stays.push([job]);
+}
+---
+
+<Page id="work">
+  <div class="cols">
+    <div class="col">
+      <h1 class="say">{pages.work.heading}</h1>
+      <div class="list">
+        {stays.map((jobs) => (
+          <div class="stay">
+            {jobs.map((w) => (
+              <section class="row">
+                <h2>{w.when}</h2>
+                <ul>
+                  <li class="feature" id={w.id}>
+                    <Item item={w} at={at(w)} />
+                  </li>
+                </ul>
+              </section>
+            ))}
+            <div class="company">
+              <div>
+                <p>{jobs[0].company}</p>
+                {(companies[jobs[0].company] ?? [jobs[0].city]).map((t) => t && <p>{t}</p>)}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Page>

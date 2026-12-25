@@ -1,0 +1,43 @@
+---
+import Figure from '../components/Figure.astro';
+import Parts from '../components/Parts.astro';
+import { more, pages, projects } from '../content/site.ts';
+import Page from '../layouts/Page.astro';
+import { html } from '../lib/rich.ts';
+import '../styles/projects.css';
+
+const sizes = '(min-width: 1060px) 588px, (min-width: 860px) 58vw, 100vw';
+---
+
+<Page id="projects">
+  <h1 class="say">{pages.projects.heading}</h1>
+  <div class="work">
+    {projects.map((p, i) => (
+      <article class="project" id={p.id} data-item>
+        <div>
+          <h2>{p.name}</h2>
+          <p class="when" set:html={html(p.when)} />
+          <p set:html={html(p.text)} />
+          <p class="go">
+            {p.site && <a href={p.site}>{p.site.replace('https://', '')}</a>}
+            {p.source && (
+              <a href={p.source} aria-label={`Source of ${p.name}`}>
+                Source
+              </a>
+            )}
+            {p.reddit && (
+              <a href={p.reddit} aria-label={`${p.name} on Reddit`}>
+                Reddit
+              </a>
+            )}
+          </p>
+        </div>
+        <Figure id={p.id} sizes={sizes} eager={i < 2} />
+      </article>
+    ))}
+    <section class="project" id={more.id}>
+      <h2>{more.name}</h2>
+      <Parts items={more.items} />
+    </section>
+  </div>
+</Page>

@@ -1,0 +1,62 @@
+---
+import Item from '../components/Item.astro';
+import { newest, pages, places } from '../content/site.ts';
+import Page from '../layouts/Page.astro';
+import '../styles/map.css';
+
+// Which side of its dot each name sits on, so the four in north-west Europe don't collide.
+const side = {
+  lleida: 'left',
+  amsterdam: 'up',
+  london: 'left',
+  'new-york': 'left',
+  brussels: 'down',
+};
+const visits = places.toReversed();
+---
+
+<Page id="map" class="map-page">
+  <div class="map">
+    <div class="intro">
+      <h1 class="say">{pages.map.heading}</h1>
+      <p class="lead">{pages.map.lead}</p>
+    </div>
+    <nav class="sky" aria-label="Places">
+      <div aria-hidden="true">
+        <canvas></canvas>
+        <canvas></canvas>
+      </div>
+      {visits.map((p) => (
+        <a href={`#${p.id}`} class={side[p.id]}>
+          <span>{p.name}</span>
+        </a>
+      ))}
+    </nav>
+    <div class="stops">
+      {visits.map((p) => (
+        <section class="stop" id={p.id} data-lon={p.lon} data-lat={p.lat} data-zoom={p.zoom}>
+          <div>
+            <h2>{p.name}</h2>
+            <p>{p.when}</p>
+            <ul>
+              {newest
+                .filter((e) => e.place === p.id)
+                .map((e) => (
+                  <li>
+                    <span>{e.year}</span>
+                    <div>
+                      <Item item={e} />
+                    </div>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Page>
+
+<script>
+  import '../scripts/map.ts';
+</script>

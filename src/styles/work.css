@@ -1,0 +1,39 @@
+/* The company, in the column beside its jobs. Where there is no room for one, each row says it. */
+.company {
+  display: none;
+}
+@media (min-width: 1080px) {
+  .stay {
+    position: relative;
+  }
+  .company {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: 18.5rem;
+    padding: 1.125rem 0 1.125rem 5rem;
+    border-top: 1px solid var(--line);
+  }
+  .stay:last-child > .company {
+    bottom: -1px;
+    border-bottom: 1px solid var(--line);
+  }
+  /* It stays while its jobs go by. */
+  .company > div {
+    position: sticky;
+    top: 1.125rem;
+  }
+  .company p {
+    color: var(--quiet);
+  }
+  .company p:first-child {
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.75rem;
+  }
+  .stay .at {
+    display: none;
+  }
+}

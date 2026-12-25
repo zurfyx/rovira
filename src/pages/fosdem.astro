@@ -1,0 +1,58 @@
+---
+import Item from '../components/Item.astro';
+import Merge from '../components/Merge.astro';
+import Toc from '../components/Toc.astro';
+import { person, talk } from '../content/site.ts';
+import Page from '../layouts/Page.astro';
+import '../styles/talks.css';
+
+const heading = talk.title.replace('real-time', '<span class="nb">real-time</span>');
+---
+
+<Page id="fosdem">
+  <div class="cols">
+    <div class="col">
+      <h1 class="long" data-item set:html={heading} />
+      <p class="lead">
+        A talk by {person.name} at {talk.event} in {talk.city}.<br />
+        {talk.when}.
+      </p>
+      <p class="lead go">
+        <a href={talk.url}>FOSDEM page</a>
+        {talk.quick.map((l) => (
+          <a href={l.url} set:text={l.name} />
+        ))}
+      </p>
+    </div>
+    <div class="col">
+      <section class="demo" id="demo">
+        <h2>The problem in one paragraph</h2>
+        <p>
+          One person presses Enter. At the same moment, someone else types a word. Tap any gap to
+          change where.
+        </p>
+        <Merge
+          text="The meeting moves to Thursday because the room is booked."
+          enter={5}
+          type={7}
+          word="small"
+        />
+      </section>
+      <div class="list">
+        {talk.sections.map((s) => (
+          <section class="row" id={s.id}>
+            <h2>{s.name}</h2>
+            <ul>
+              {s.items.map((i) => (
+                <li>
+                  <Item item={i} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+    <Toc items={[{ id: 'demo', name: 'The problem' }, ...talk.sections]} />
+  </div>
+</Page>

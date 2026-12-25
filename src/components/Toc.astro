@@ -1,0 +1,20 @@
+---
+type Props = { items: { id: string; name: string }[] };
+const items = [...Astro.props.items, { id: 'contact', name: 'Contact' }];
+---
+
+<nav class="toc" aria-label="On this page">
+  <ol>
+    {items.map((i) => (
+      <li>
+        <a href={`#${i.id}`} data-name={i.name}>
+          {i.name}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script>
+  import '../scripts/toc.ts';
+</script>

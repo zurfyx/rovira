@@ -1,0 +1,126 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const paths = [
+  '/',
+  '/work',
+  '/projects',
+  '/writing',
+  '/stack-overflow',
+  '/talks',
+  '/map',
+  '/fosdem',
+];
+
+test.beforeEach(({ page }) => {
+  page.on('pageerror', (e) => expect.soft(e.message, 'script error').toBe(''));
+  page.on('console', (m) => {
+    if (m.type() === 'error') expect.soft(m.text(), 'console error').toBe('');
+  });
+});
+
+for (const path of paths) {
+  test(`${path} is sound`, async ({ page, request }) => {
+    const response = await page.goto(path);
+    expect(response!.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('footer').getByRole('heading', { name: 'Contact' })).toHaveCount(1);
+    await expect(page.locator('footer')).toContainText('@zurfyx');
+    await expect(page.locator('footer')).toContainText('Gerard Rovira Sanchez');
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(wide, 'scrolls sideways').toBeLessThanOrEqual(0);
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map((v) => `${scheme}: ${v.help}, ${v.nodes[0].html}`)).toEqual([]);
+    }
+    // Every link inside the site leads to a page, and to a place on it.
+    const links = await page
+      .locator('a')
+      .evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).href));
+    for (const link of new Set(
+      links.filter((l) => new URL(l).origin === new URL(page.url()).origin),
+    )) {
+      const target = await request.get(link);
+      expect(target.status(), link).toBe(200);
+      const id = new URL(link).hash.slice(1);
+      if (id) expect(await target.text(), link).toContain(`id="${id}"`);
+    }
+  });
+}
+
+test('without scripts, everything is still there to read', async ({ browser }) => {
+  const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await page.goto('/map');
+  await expect(page.getByRole('heading', { name: 'Brussels', exact: true })).toBeVisible();
+  await page.goto('/fosdem');
+  await expect(page.locator('[data-result=flat]')).toContainText(
+    'because the small room is booked.',
+  );
+});
+
+test('the side list jumps to the contact links', async ({ page, isMobile }) => {
+  test.skip(isMobile || page.viewportSize()!.width < 1080, 'only shown where there is room');
+  await page.goto('/');
+  const list = page.getByRole('navigation', { name: 'On this page' });
+  await expect(list.getByRole('link', { name: 'Next' })).toHaveAttribute('aria-current', 'true');
+  await list.getByRole('link', { name: 'Contact' }).click();
+  await expect(page.locator('#contact')).toBeInViewport();
+  await expect(list.getByRole('link', { name: 'Contact' })).toHaveAttribute('aria-current', 'true');
+});
+
+test('the map travels to the place being read', async ({ page }) => {
+  await page.goto('/map');
+  const names = page.getByRole('navigation', { name: 'Places' });
+  for (const place of ['brussels', 'new-york', 'london', 'amsterdam', 'lleida']) {
+    await page.goto(`/map#${place}`);
+    await expect(names.locator('[aria-current]')).toHaveAttribute('href', `#${place}`);
+    // Chrome can drop a jump made while the last one is still scrolling, so let it finish.
+    await expect
+      .poll(() =>
+        page.evaluate(async () => {
+          const before = scrollY;
+          await new Promise((r) => setTimeout(r, 120));
+          return scrollY - before;
+        }),
+      )
+      .toBe(0);
+  }
+});
+
+test('the figure answers a tap and a typed word', async ({ page }) => {
+  await page.goto('/fosdem');
+  await page.getByLabel('Someone else types').fill('big');
+  await expect(page.locator('[data-result=flat]')).toContainText('the big room');
+  await page.getByRole('button', { name: 'Type the word before “meeting”' }).click();
+  await expect(page.locator('[data-verdict]')).toContainText('Here both designs agree');
+});
+
+test('the beacon sends the link you type', async ({ page }) => {
+  await page.goto('/projects');
+  const beacon = page.locator('[data-beacon]');
+  const input = beacon.getByLabel('Put a link on the beacon');
+  await expect(beacon.getByRole('listitem')).toHaveCount(10);
+  await input.fill('https://www.npmjs.com/');
+  await expect(beacon.getByRole('listitem')).toHaveCount(7);
+  await input.fill('https://this-one-is-much-too-long.com');
+  await expect(beacon).toContainText('Try a shorter link');
+});
+
+test('a project opens in its place on the projects page', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'agentbox' }).click();
+  await expect(page).toHaveURL(/\/projects#agentbox$/);
+  await expect(page.locator('#agentbox h2')).toBeInViewport();
+});
+
+test('Markdown, llms.txt, headers and the missing page', async ({ request }) => {
+  const markdown = await request.get('/projects.md');
+  expect(markdown.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+  expect((await request.get('/llms.txt')).headers()['content-type']).toContain('text/plain');
+  const home = await request.get('/');
+  expect(home.headers()['content-security-policy']).toContain("default-src 'none'");
+  expect((await request.get('/nowhere')).status()).toBe(404);
+  const slash = await request.get('/projects/', { maxRedirects: 0 });
+  expect(slash.headers().location).toBe('/projects');
+});
