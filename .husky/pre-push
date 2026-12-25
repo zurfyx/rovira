@@ -1,0 +1,6 @@
+# A push to a public repository can't be taken back, so what must stay private is looked for first.
+node scripts/private.ts --push || exit 1
+if command -v gitleaks >/dev/null; then
+  gitleaks git --no-banner --redact --verbose --log-level=warn --log-opts="HEAD --not --remotes" || exit 1
+fi
+pnpm verify

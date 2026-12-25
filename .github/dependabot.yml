@@ -1,0 +1,13 @@
+# New versions of the pinned actions, together, once a week. Each waits a week first, in case it is
+# taken back. Packages are updated by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']

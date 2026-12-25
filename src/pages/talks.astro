@@ -12,16 +12,16 @@ import '../styles/talks.css';
     <table>
       <thead>
         <tr>
-          <th scope="col">Talk</th>
-          <th scope="col">Date</th>
-          <th scope="col">Where</th>
+          {pages.talks.columns.map((c) => (
+            <th scope="col">{c}</th>
+          ))}
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>
             <strong>{talk.event}</strong>
-            <span class="soon">Next</span>
+            <span class="soon">{pages.talks.next}</span>
             <p>
               <a href={pages.fosdem.path} data-travels>
                 {talk.title}
