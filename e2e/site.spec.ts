@@ -26,6 +26,7 @@ for (const path of paths) {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('footer').getByRole('heading', { name: 'Contact' })).toHaveCount(1);
     await expect(page.locator('footer')).toContainText('@zurfyx');
+    await expect(page.locator('footer a[href^="mailto:"]')).toHaveText('Email me');
     await expect(page.locator('footer')).toContainText('Gerard Rovira Sanchez');
     await expect(page.locator('footer a[href*="/rovira/tree/"]')).toHaveText(/^[0-9a-f]{7}$/);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
