@@ -49,6 +49,14 @@ for (const path of paths) {
   });
 }
 
+for (const path of paths) {
+  test(`the header works on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    // A trial click fails if anything lies on top of the link.
+    for (const link of await page.locator('header a').all()) await link.click({ trial: true });
+  });
+}
+
 test('without scripts, everything is still there to read', async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await page.goto('/map');

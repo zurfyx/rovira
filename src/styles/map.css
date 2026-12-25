@@ -87,6 +87,10 @@
   .map-page > footer {
     position: relative;
   }
+  /* The header comes before the globe, which would otherwise take its clicks. */
+  .map-page > header {
+    z-index: 1;
+  }
   /* Keeps the last link off the dots. */
   .map-page .small {
     justify-content: flex-start;
