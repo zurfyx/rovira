@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Face from '../components/Face.astro';
 import Title from '../components/Title.astro';
+import Visits from '../components/Visits.astro';
 import { notFound, person } from '../content/site.ts';
 import { html } from '../lib/rich.ts';
 ---
@@ -30,5 +31,6 @@ import { html } from '../lib/rich.ts';
         <p class="lead" set:html={html(notFound.lead)} />
       </main>
     </div>
+    <Visits />
   </body>
 </html>

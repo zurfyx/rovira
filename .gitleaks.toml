@@ -8,3 +8,8 @@ useDefault = true
 id = "internal-address"
 description = "A link that only works inside a company"
 regex = '''(?i)\b(?:[a-z0-9-]+\.)*(?:internalfb\.com|fburl\.com|intern\.facebook\.com|thefacebook\.com|workplace\.com/groups)\b'''
+
+# Public by design: every page has it, to say which site its visits belong to.
+[[allowlists]]
+description = "The token of Cloudflare Web Analytics in src/components/Visits.astro"
+regexes = ['''^8ee2fd9162b6439782a76b452020c4c2$''']

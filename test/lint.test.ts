@@ -25,6 +25,11 @@ test.each([
   ['an inline script', '<script is:inline>go()</script>', 'src/scripts/'],
   ['an inline handler', '<button onclick="go()">{t}</button>', 'src/scripts/'],
   ['a third-party file', '<img src="https://example.com/a.png" alt={t} />', 'src/assets/'],
+  [
+    'another file from the site that counts visits',
+    '<script is:inline src="https://static.cloudflareinsights.com/other.js"></script>',
+    'src/assets/',
+  ],
 ])('%s, in a page or a component', async (_, code, fix) => {
   expect(await lint('src/components/New.astro', code)).toContain(fix);
   expect(await lint('src/pages/new.astro', code)).toContain(fix);

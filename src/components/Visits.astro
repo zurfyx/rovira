@@ -1,0 +1,11 @@
+---
+// Counts visits, with Cloudflare's own script. The token only says which site it is, so it is public.
+// See "Visits are counted by one script" in docs/decisions.md.
+---
+
+<script
+  is:inline
+  type="module"
+  src="https://static.cloudflareinsights.com/beacon.min.js"
+  data-cf-beacon='{"token": "8ee2fd9162b6439782a76b452020c4c2"}'
+></script>

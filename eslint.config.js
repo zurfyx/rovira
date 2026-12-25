@@ -29,9 +29,10 @@ const nothingInline = [
     'JSXOpeningElement[name.name="script"]:has(JSXNamespacedName[name.name="inline"]):not(:has(JSXAttribute[name.name="src"])):not(:has(Literal[value="application/ld+json"]))',
     'Nothing inline: put the script in src/scripts/ and import it, or in public/ with a src.',
   ],
+  // Except the one script that counts visits, in src/components/Visits.astro.
   [
-    'JSXAttribute[name.name=/^(src|srcset|poster)$/] > Literal[value=/^(https?:)?\\u002F\\u002F/]',
-    'No third-party requests: the content security policy blocks them. Keep a copy in src/assets/ or public/.',
+    'JSXAttribute[name.name=/^(src|srcset|poster)$/] > Literal[value=/^(https?:)?\\u002F\\u002F(?!static\\.cloudflareinsights\\.com\\u002Fbeacon\\.min\\.js$)/]',
+    'No other third-party requests: the content security policy blocks them. Keep a copy in src/assets/ or public/.',
   ],
 ];
 

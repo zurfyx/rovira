@@ -25,7 +25,7 @@ run it and where things go. Read `docs/design.md` before changing how anything l
   which. New events start as lines. (test)
 - **Everything reads without scripts.** A script may move or draw things. It never adds content. (e2e)
 - **Nothing inline.** The content security policy in `public/_headers` allows only the site's own
-  files, so there are no inline scripts, no inline styles and no third-party requests. (lint)
+  files and the script that counts visits: no inline scripts or styles, no other third party. (lint)
 - **One rule for alike cases.** Extend the part or the rule that is there before adding a special case, or a
   mark that someone has to remember.
 - **A fix starts with a test that fails** without it. Never weaken or skip a test to pass.

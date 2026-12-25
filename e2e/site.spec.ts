@@ -1,5 +1,8 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
+
+const counter = 'https://static.cloudflareinsights.com/beacon.min.js';
 
 const paths = [
   '/',
@@ -15,7 +18,9 @@ const paths = [
 test.beforeEach(({ page }) => {
   page.on('pageerror', (e) => expect.soft(e.message, 'script error').toBe(''));
   page.on('console', (m) => {
-    if (m.type() === 'error') expect.soft(m.text(), 'console error').toBe('');
+    // The script that counts visits can't load here: playwright.config.ts says why.
+    if (m.type() === 'error' && m.location().url !== counter)
+      expect.soft(m.text(), 'console error').toBe('');
   });
 });
 
@@ -106,8 +111,10 @@ test('in Safari, the side list has its colour from the start', async ({ playwrig
   project,
 }) => {
   test.skip(project.name !== 'desktop', 'only shown where there is room');
-  const browser = await playwright.webkit.launch({ channel: undefined });
+  const browser = await playwright.webkit.launch({ channel: undefined, args: [] });
   const page = await browser.newPage({ baseURL, viewport: { width: 1280, height: 800 } });
+  // The setting that keeps tests from counting as visits is only for Chrome.
+  await page.route(/cloudflareinsights\.com/, (route) => route.abort());
   // Safari fades a colour in from the blue of a plain link, if it may. It shows when the styles come a
   // moment after the page, as they do anywhere but on this computer.
   await page.route('**/*.css', async (route) => {
@@ -259,4 +266,42 @@ test('Markdown, llms.txt, headers and the missing page', async ({ request }) => 
   expect((await request.get('/nowhere')).status()).toBe(404);
   const slash = await request.get('/projects/', { maxRedirects: 0 });
   expect(slash.headers().location).toBe('/projects');
+});
+
+test('every page counts its visits once, and no other file mentions it', () => {
+  const files = readdirSync('dist').filter((f) => /\.(html|md|txt|xml)$/.test(f));
+  expect(files).toEqual(expect.arrayContaining(['404.html', 'index.html', 'index.md', 'llms.txt']));
+  for (const file of files) {
+    const text = readFileSync(`dist/${file}`, 'utf8');
+    const page = file.endsWith('.html');
+    expect(text.split('cloudflareinsights').length - 1, file).toBe(page ? 1 : 0);
+    if (!page) continue;
+    // Scripts run in order, so one after it would wait for Cloudflare.
+    const last = text.slice(text.lastIndexOf('<script'));
+    expect(last, `${file}: use <Visits />, after every other script`).toMatch(
+      /^<script type="module" src="[^"]+" data-cf-beacon="[^"]+"><\/script>\s*<\/body>/,
+    );
+  }
+});
+
+test('the content security policy lets a visit be counted', async ({ page }) => {
+  // Stands in for Cloudflare, with a script that reports as theirs does. A blocked request gets no response.
+  const report = 'https://cloudflareinsights.com/cdn-cgi/rum';
+  const body = `fetch('${report}', { method: 'POST', body: '{}' });`;
+  await page.route(/cloudflareinsights\.com/, (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      headers: { 'access-control-allow-origin': '*' },
+      body,
+    }),
+  );
+  const answers = [counter, report].map((url) =>
+    page.waitForResponse((r) => r.url() === url, { timeout: 5000 }),
+  );
+  await page.goto('/');
+  const settings = await page.locator(`script[src="${counter}"]`).getAttribute('data-cf-beacon');
+  expect(JSON.parse(settings!)).toEqual({ token: expect.stringMatching(/^[0-9a-f]{32}$/) });
+  const [script, sent] = await Promise.all(answers);
+  expect(script.status()).toBe(200);
+  expect(sent.request().method()).toBe('POST');
 });

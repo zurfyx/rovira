@@ -4,6 +4,7 @@ import titleFont from '../assets/funnel-display.woff2?url';
 import textFont from '../assets/figtree.woff2?url';
 import Contact from '../components/Contact.astro';
 import Face from '../components/Face.astro';
+import Visits from '../components/Visits.astro';
 import { contact, ORIGIN, type PageId, pages, person } from '../content/site.ts';
 import { mdPath } from '../lib/markdown.ts';
 import { schema } from '../lib/schema.ts';
@@ -84,5 +85,6 @@ const current = pages[parents[id] ?? id].path;
         <Contact markdown={mdPath(id)} />
       </footer>
     </div>
+    <Visits />
   </body>
 </html>
