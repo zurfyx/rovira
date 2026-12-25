@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import font from '../assets/inter.woff2?url';
 import Contact from '../components/Contact.astro';
+import Face from '../components/Face.astro';
 import { contact, ORIGIN, type PageId, pages, person } from '../content/site.ts';
 import { mdPath } from '../lib/markdown.ts';
 import { schema } from '../lib/schema.ts';
@@ -43,7 +44,7 @@ const current = pages[parents[id] ?? id].path;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <link rel="expect" href="#end" blocking="render" />
@@ -56,10 +57,12 @@ const current = pages[parents[id] ?? id].path;
         <nav class="top" aria-label="Site">
           {id === 'home' ? (
             <a class="handle" rel="me" href={contact[0].url}>
+              <Face />
               {person.handle}
             </a>
           ) : (
             <a class="me" href="/">
+              <Face />
               <span>{person.name}</span>
             </a>
           )}

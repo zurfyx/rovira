@@ -1,0 +1,15 @@
+---
+// My face, small, beside my name or handle in the header. The words next to it already say who it is.
+import { Image } from 'astro:assets';
+import face from '../assets/face.jpg';
+---
+
+<Image
+  class="face"
+  src={face}
+  alt=""
+  width={26}
+  height={26}
+  densities={[1, 2, 3]}
+  loading="eager"
+/>

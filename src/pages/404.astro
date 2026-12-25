@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Face from '../components/Face.astro';
 import Title from '../components/Title.astro';
 import { notFound, person } from '../content/site.ts';
 import { html } from '../lib/rich.ts';
@@ -12,13 +13,14 @@ import { html } from '../lib/rich.ts';
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{notFound.title}</title>
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
   </head>
   <body>
     <div class="page">
       <header>
         <nav class="top">
           <a class="me" href="/">
+            <Face />
             <span>{person.name}</span>
           </a>
         </nav>

@@ -46,6 +46,12 @@ Employment, Open source, Writing, Talks. Titles that describe the page in a sent
 filler. If an opening line under a title is weak, there is none. The home page says who I am in two short
 sentences, and leaves the rest to the list.
 
+## A photo, not a logo
+
+The site is about a person, so its icon is my face: the same photo as on GitHub, small in the header, and in
+the pictures shown when a link is shared. It keeps the shoulders and some sky. A crop of only the face was
+tried and was too close. To change it, replace `src/assets/face.jpg` and run `pnpm images`.
+
 ## Links have to earn their place
 
 A link goes to something worth reading. A product is named without one when its page says little.

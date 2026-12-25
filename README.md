@@ -26,7 +26,7 @@ pnpm build && pnpm preview  # the built site, as Cloudflare serves it
 | `pnpm build`   | Builds the site into `dist/`                                              |
 | `pnpm e2e`     | Tests the built site in Chrome: links, accessibility, widths, the map     |
 | `pnpm format`  | Formats every file                                                        |
-| `pnpm images`  | Redraws the share pictures and the phone icon                             |
+| `pnpm images`  | Redraws the share pictures and the icons                                  |
 | `pnpm dots`    | Rebuilds the map's dots from Natural Earth's coastlines                   |
 | `pnpm answers` | Recounts the Stack Overflow answers in each topic, and works out the rank |
 
