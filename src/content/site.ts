@@ -11,7 +11,7 @@ export const person = {
   fullName: 'Gerard Rovira Sanchez',
   handle: '@zurfyx',
   description:
-    'Gerard Rovira (@zurfyx) is a staff front-end engineer at Meta in New York. Leads JavaScript package management and Lexical, and builds open source for fun.',
+    'Gerard Rovira (@zurfyx) is a staff front-end engineer at Meta in New York. Leads JavaScript package management, maintains Lexical, and builds open source for fun.',
   intro: [
     'I’m a staff front-end engineer at [Meta](/work) in New York, focused on web infrastructure.',
     'On the side, I build open source for fun.',
@@ -269,7 +269,7 @@ export const work: Job[] = [
     title: 'Lexical',
     company: 'Meta',
     city: 'London and New York',
-    part: 'Its lead since 2023',
+    part: 'Core maintainer',
     text: 'The rich text editor framework used across Meta’s family of apps, from [Muse](https://muse.ai) to WhatsApp. I led the company’s migration to it, and created its $\u00a0functions, node transforms and [real-time collaboration on Yjs 14](/fosdem). I host Lexical Heroes, where the companies that build on it meet.',
     href: '/projects#lexical',
   },
