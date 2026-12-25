@@ -5,6 +5,14 @@
   font-weight: 100 900;
   font-display: swap;
 }
+/* The title of a page, and nothing else. Its letters are made as tall as Inter's. */
+@font-face {
+  font-family: 'Funnel Display';
+  src: url('../assets/funnel-display.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+  size-adjust: 109.2%;
+}
 :root {
   --paper: #fcfbf9;
   --ink: #141518;
@@ -138,27 +146,29 @@ ol {
 /* The name is exactly as wide as the list under it. Other pages open with a sentence. */
 h1 {
   color: var(--ink);
-  font-size: 16.8cqi;
+  font-family: 'Funnel Display', Inter, system-ui, sans-serif;
+  font-size: 14.3cqi;
   line-height: 0.95;
   font-weight: 700;
-  letter-spacing: -0.055em;
-  margin: clamp(2.5rem, 11cqi, 5.5rem) 0 clamp(1.5rem, 5cqi, 2.5rem) -0.055em;
+  letter-spacing: -0.025em;
+  margin: clamp(2.5rem, 11cqi, 5.5rem) 0 clamp(1.5rem, 5cqi, 2.5rem) -0.05em;
   white-space: nowrap;
 }
 h1.say {
-  font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
   line-height: 1.1;
-  letter-spacing: -0.04em;
-  font-weight: 650;
+  letter-spacing: -0.015em;
+  font-weight: 600;
   white-space: normal;
   text-wrap: balance;
   max-width: 19ch;
   margin-left: -0.03em;
 }
 h1.long {
-  font-size: clamp(2.125rem, 7.4cqi, 3.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: clamp(1.95rem, 6.7cqi, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 600;
   white-space: normal;
   text-wrap: balance;
   margin-left: -0.03em;
@@ -399,11 +409,16 @@ main h1,
 ::view-transition-new(root) {
   animation-duration: 0.22s;
 }
+/* The old words and the new are as wide as each other and share a middle line, so they pass for one. */
 ::view-transition-old(me),
-::view-transition-new(me) {
-  height: 100%;
-  width: auto;
+::view-transition-new(me),
+::view-transition-old(item),
+::view-transition-new(item) {
+  inset-block-start: 50%;
+  translate: 0 -50%;
 }
+/* They change from one to the other while they are small, where the two fonts look alike: at the start
+   for words that grow, at the end for words that shrink. */
 ::view-transition-old(me),
 ::view-transition-old(item) {
   animation-duration: 0.12s;
@@ -411,6 +426,16 @@ main h1,
 ::view-transition-new(me),
 ::view-transition-new(item) {
   animation-duration: 0.16s;
+}
+:root:not(:has(h1.name))::view-transition-old(me),
+:root:not(:has(h1.name))::view-transition-new(me) {
+  animation-duration: 0.12s;
+  animation-delay: 0.24s;
+}
+:root:active-view-transition-type(shrinks)::view-transition-old(item),
+:root:active-view-transition-type(shrinks)::view-transition-new(item) {
+  animation-duration: 0.12s;
+  animation-delay: 0.24s;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {

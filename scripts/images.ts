@@ -4,14 +4,17 @@ import { readFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 import { person, talk } from '../src/content/site.ts';
 
-const font = (await readFile('src/assets/inter.woff2')).toString('base64');
+const font = async (name: string, file: string) =>
+  `@font-face { font-family: '${name}'; src: url(data:font/woff2;base64,${(await readFile(`src/assets/${file}`)).toString('base64')}); font-weight: 100 900; }`;
+const fonts =
+  (await font('Inter', 'inter.woff2')) + (await font('Funnel Display', 'funnel-display.woff2'));
 const face = `<img src="data:image/jpeg;base64,${(await readFile('src/assets/face.jpg')).toString('base64')}">`;
 const browser = await chromium.launch(process.env.CI ? {} : { channel: 'chrome' });
 
 async function shoot(path: string, width: number, height: number, body: string, css: string) {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.setContent(`<style>
-    @font-face { font-family: Inter; src: url(data:font/woff2;base64,${font}); font-weight: 100 900; }
+    ${fonts}
     body { margin: 0; height: 100vh; box-sizing: border-box; background: #fcfbf9; color: #141518; font-family: Inter; }
     ${css}</style>${body}`);
   await page.evaluate(() => document.fonts.ready);
@@ -20,8 +23,9 @@ async function shoot(path: string, width: number, height: number, body: string, 
 }
 const card = `
   body { padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between; }
-  h1 { margin: 0; font-weight: 700; letter-spacing: -.055em; line-height: .98; text-wrap: balance; }
+  h1 { margin: 0; font-family: 'Funnel Display'; font-weight: 700; letter-spacing: -.025em; line-height: .98; text-wrap: balance; }
   p { margin: 0; max-width: 760px; font-size: 34px; line-height: 1.4; color: #666a72; letter-spacing: -.01em; }
+  span { white-space: nowrap; }
   b { color: #0b7048; font-weight: 600; }
   div { display: flex; justify-content: space-between; align-items: flex-end; }
   img { width: 184px; border-radius: 50%; }`;
@@ -32,14 +36,14 @@ await Promise.all([
     1200,
     630,
     `<h1>${person.name}</h1><div><p>${person.card}</p>${face}</div>`,
-    `${card} h1 { font-size: 172px; margin-left: -10px; white-space: nowrap; }`,
+    `${card} h1 { font-size: 162px; margin-left: -8px; white-space: nowrap; }`,
   ),
   shoot(
     'public/og-fosdem.png',
     1200,
     630,
-    `<h1>${talk.title}</h1><div><p><b>${talk.event}</b>, ${talk.city}, ${talk.date}<br>${person.name}</p>${face}</div>`,
-    `${card} h1 { font-size: 92px; letter-spacing: -.045em; }`,
+    `<h1>${talk.title.replace('real-time', '<span>$&</span>')}</h1><div><p><b>${talk.event}</b>, ${talk.city}, ${talk.date}<br>${person.name}</p>${face}</div>`,
+    `${card} h1 { font-size: 76px; font-weight: 600; letter-spacing: -.015em; line-height: 1.08; }`,
   ),
   shoot('public/apple-touch-icon.png', 180, 180, face, 'img { display: block; width: 180px; }'),
   shoot(

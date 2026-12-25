@@ -57,6 +57,29 @@ for (const path of paths) {
   });
 }
 
+for (const path of paths) {
+  test(`only the title is in the title font on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const inTitleFont = await page
+      .locator('body *')
+      .evaluateAll((all) =>
+        all
+          .filter((e) => getComputedStyle(e).fontFamily.startsWith('"Funnel Display"'))
+          .map((e) => (e.closest('h1') ? 'h1' : e.outerHTML.slice(0, 80))),
+      );
+    expect([...new Set(inTitleFont)]).toEqual(['h1']);
+  });
+}
+
+test('the name is as wide as the list under it', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const [name, list] = await page
+    .locator('h1, main .list')
+    .evaluateAll((all) => all.map((e) => e.getBoundingClientRect().width));
+  expect(Math.abs(name - list) / list).toBeLessThan(0.01);
+});
+
 test('without scripts, everything is still there to read', async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await page.goto('/map');
@@ -155,6 +178,37 @@ for (const path of paths) {
     }
   });
 }
+
+/** Freezes the change to the next page part way, and measures the old and new picture of what travels. */
+const freezeTravel = (page: Page) =>
+  page.addInitScript(() =>
+    addEventListener('pagereveal', async (e) => {
+      if (!e.viewTransition) return;
+      await e.viewTransition.ready;
+      for (const a of document.getAnimations()) {
+        a.pause();
+        a.currentTime = 150;
+      }
+      const width = (part: string) =>
+        getComputedStyle(document.documentElement, `::view-transition-${part}`).width;
+      document.documentElement.dataset.widths = JSON.stringify(
+        ['me', 'item'].map((name) => [width(`old(${name})`), width(`new(${name})`)]),
+      );
+    }),
+  );
+
+test('what travels is one size at a time, never two', async ({ page }, { project }) => {
+  test.skip(project.name !== 'desktop', 'the same on every width');
+  await freezeTravel(page);
+  await page.goto('/');
+  await page.locator('main').getByRole('link', { name: 'agentbox' }).click();
+  await expect(page).toHaveURL(/\/projects#agentbox$/);
+  const widths = page.locator('html');
+  await expect(widths).toHaveAttribute('data-widths', /px/);
+  const [me, item] = JSON.parse((await widths.getAttribute('data-widths'))!) as string[][];
+  expect(me[0], 'the name').toBe(me[1]);
+  expect(item[0], 'the title').toBe(item[1]);
+});
 
 test('a page opened from the menu fades in, and no title travels', async ({ page }) => {
   await watchTravel(page);

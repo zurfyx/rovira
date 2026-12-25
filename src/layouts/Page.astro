@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import font from '../assets/inter.woff2?url';
+import titleFont from '../assets/funnel-display.woff2?url';
+import textFont from '../assets/inter.woff2?url';
 import Contact from '../components/Contact.astro';
 import Face from '../components/Face.astro';
 import { contact, ORIGIN, type PageId, pages, person } from '../content/site.ts';
@@ -46,7 +47,9 @@ const current = pages[parents[id] ?? id].path;
     <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    {[titleFont, textFont].map((font) => (
+      <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    ))}
     <link rel="expect" href="#end" blocking="render" />
     <script is:inline src="/transitions.js"></script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema[id])} />
