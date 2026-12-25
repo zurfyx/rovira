@@ -300,7 +300,11 @@ test('the content security policy lets a visit be counted', async ({ page }) => 
   );
   await page.goto('/');
   const settings = await page.locator(`script[src="${counter}"]`).getAttribute('data-cf-beacon');
-  expect(JSON.parse(settings!)).toEqual({ token: expect.stringMatching(/^[0-9a-f]{32}$/) });
+  // Without `spa: false`, every click on the side list would count as one more page.
+  expect(JSON.parse(settings!)).toEqual({
+    token: expect.stringMatching(/^[0-9a-f]{32}$/),
+    spa: false,
+  });
   const [script, sent] = await Promise.all(answers);
   expect(script.status()).toBe(200);
   expect(sent.request().method()).toBe('POST');

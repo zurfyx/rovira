@@ -114,5 +114,6 @@ Cloudflare changes the script when it likes, so the tag
 [can't have an integrity hash](https://developers.cloudflare.com/web-analytics/faq/). The page trusts
 whatever that address serves.
 
-`Referrer-Policy` can't become `no-referrer`: Cloudflare refuses reports that don't say which site they
-come from.
+The script also counts a move inside a page as a new page, which suits apps that never load a second one.
+Here it would count every click on the side list, so the tag
+[turns that off](https://developers.cloudflare.com/web-analytics/get-started/web-analytics-spa/).
