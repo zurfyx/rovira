@@ -7,7 +7,7 @@ import { person, talk } from '../src/content/site.ts';
 const font = async (name: string, file: string) =>
   `@font-face { font-family: '${name}'; src: url(data:font/woff2;base64,${(await readFile(`src/assets/${file}`)).toString('base64')}); font-weight: 100 900; }`;
 const fonts =
-  (await font('Inter', 'inter.woff2')) + (await font('Funnel Display', 'funnel-display.woff2'));
+  (await font('Figtree', 'figtree.woff2')) + (await font('Funnel Display', 'funnel-display.woff2'));
 const face = `<img src="data:image/jpeg;base64,${(await readFile('src/assets/face.jpg')).toString('base64')}">`;
 const browser = await chromium.launch(process.env.CI ? {} : { channel: 'chrome' });
 
@@ -15,7 +15,7 @@ async function shoot(path: string, width: number, height: number, body: string, 
   const page = await browser.newPage({ viewport: { width, height } });
   await page.setContent(`<style>
     ${fonts}
-    body { margin: 0; height: 100vh; box-sizing: border-box; background: #fcfbf9; color: #141518; font-family: Inter; }
+    body { margin: 0; height: 100vh; box-sizing: border-box; background: #fcfbf9; color: #141518; font-family: Figtree; }
     ${css}</style>${body}`);
   await page.evaluate(() => document.fonts.ready);
   await page.locator('img').evaluate((i: HTMLImageElement) => i.decode());
@@ -24,7 +24,7 @@ async function shoot(path: string, width: number, height: number, body: string, 
 const card = `
   body { padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between; }
   h1 { margin: 0; font-family: 'Funnel Display'; font-weight: 700; letter-spacing: -.025em; line-height: .98; text-wrap: balance; }
-  p { margin: 0; max-width: 760px; font-size: 34px; line-height: 1.4; color: #666a72; letter-spacing: -.01em; }
+  p { margin: 0; max-width: 760px; font-size: 36px; line-height: 1.4; color: #666a72; letter-spacing: -.01em; }
   span { white-space: nowrap; }
   b { color: #0b7048; font-weight: 600; }
   div { display: flex; justify-content: space-between; align-items: flex-end; }

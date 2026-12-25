@@ -6,6 +6,9 @@ import { checked, counts, reputation, top } from '../data/answers.ts';
 export const ORIGIN = 'https://rovira.sh';
 export const UPDATED = '2026-12-24';
 
+/** The code of this site. */
+export const REPO = 'https://github.com/zurfyx/rovira';
+
 export const person = {
   name: 'Gerard Rovira',
   fullName: 'Gerard Rovira Sanchez',

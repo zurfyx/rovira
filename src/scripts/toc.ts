@@ -42,3 +42,7 @@ addEventListener('keydown', (e) => {
 addEventListener('scroll', read, { passive: true });
 addEventListener('resize', read);
 read();
+// From here on, a change of colour fades (global.css).
+addEventListener('load', () =>
+  requestAnimationFrame(() => document.querySelector('.toc')!.classList.add('loaded')),
+);

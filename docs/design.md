@@ -5,7 +5,7 @@ says what.
 
 - **The name is the only huge thing.** On the home page it is exactly as wide as the list under it.
   Other pages open with a plain title, such as Talks.
-- **Two fonts, by role.** Funnel Display for the title of a page, which on the home page is the name. Inter
+- **Two fonts, by role.** Funnel Display for the title of a page, which on the home page is the name. Figtree
   for everything else, however big. A test checks it on every page.
 - **Rows with hairlines, not cards.** No boxes, no tinted panels, no rows of statistics, no small
   capitals above headings.

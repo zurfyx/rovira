@@ -63,6 +63,7 @@ describe.each(ids)('%s', (id) => {
     expect(markdown(id)).toMatch(/^# .+\n/);
     expect(markdown(id)).not.toMatch(/\]\((?!https:\/\/)/);
     expect(markdown(id)).not.toContain('undefined');
+    expect(markdown(id)).toMatch(/\/rovira\/tree\/[0-9a-f]{40}\), \d+ \w+ \d{4}\.\n$/);
   });
 });
 

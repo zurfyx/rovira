@@ -1,4 +1,4 @@
-Inter: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 Funnel Display: Copyright 2024 The Funnel Project Authors (https://github.com/Dicotype/Funnel)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
