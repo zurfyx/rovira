@@ -88,6 +88,7 @@ ol {
 .top {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0 1.375rem;
   padding: 1.5rem 0 0;
   font-size: 0.9375rem;
@@ -106,6 +107,19 @@ ol {
 .top .me {
   color: var(--ink);
   font-weight: 600;
+}
+.top .me,
+.top .handle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* It stays where it is while the name beside it changes from page to page. */
+.face {
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  view-transition-name: face;
 }
 .top .gap {
   flex: 1;

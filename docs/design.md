@@ -41,6 +41,7 @@ holds words of its own, and `pnpm test` stops one that uses a part missing from 
 | A title with what it is about, in any list | `Item`    |
 | What a project looks like                  | `Figure`  |
 | Smaller projects, two to a row             | `Parts`   |
+| My face, in the header                     | `Face`    |
 | A number of things, as a dot for each      | `Crowd`   |
 | The talk's demo of two edits at once       | `Merge`   |
 
