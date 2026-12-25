@@ -264,14 +264,6 @@ export const work: Job[] = [
     text: 'Meta’s own npm registry, and how JavaScript packages are published, versioned and installed across the company.',
   },
   {
-    when: '2024–now',
-    id: 'web-platform',
-    title: 'Web Platform',
-    company: 'Meta',
-    city: 'New York',
-    part: 'Tech lead',
-  },
-  {
     when: '2021–now',
     id: 'lexical',
     title: 'Lexical',
@@ -674,14 +666,6 @@ export const events: Event[] = [
   {
     year: '2024',
     place: 'new-york',
-    title: 'Web infrastructure at Meta',
-    short: 'Tech lead',
-    text: 'Moved to the Web Platform team, where I’m a tech lead.',
-    href: '/work#web-platform',
-  },
-  {
-    year: '2024',
-    place: 'new-york',
     title: 'A rework of tables in Lexical',
     text: 'With [mergeable cells](https://github.com/meta/lexical/pull/4046) and a new [grid selection](https://github.com/meta/lexical/releases/tag/v0.13.0).',
   },
@@ -769,7 +753,7 @@ export const pages = {
     title: 'Where Gerard Rovira has worked',
     heading: 'Employment',
     description:
-      'Gerard Rovira’s jobs: Meta since 2019, on JavaScript package management, Web Platform, Lexical, Meta AI and Workplace, and InVID and others before.',
+      'Gerard Rovira’s jobs: Meta since 2019, on JavaScript package management, Lexical, Meta AI and Workplace, and InVID and others before.',
   },
   projects: {
     path: '/projects',
