@@ -5,6 +5,8 @@ run it and where things go. Read `docs/design.md` before changing how anything l
 
 ## Rules
 
+- **Agents are readers too.** The Markdown versions and `llms.txt` matter as much as the pages. After changing
+  what a page says, read its `.md` as well.
 - **All text lives in `src/content/site.ts`.** A page never holds words of its own. That is what keeps the
   pages, their Markdown versions and `llms.txt` the same. (lint)
 - **Pages are put together from the parts** listed in `docs/design.md`. When two pages need the same thing,
@@ -24,6 +26,9 @@ run it and where things go. Read `docs/design.md` before changing how anything l
 - **Everything reads without scripts.** A script may move or draw things. It never adds content. (e2e)
 - **Nothing inline.** The content security policy in `public/_headers` allows only the site's own
   files, so there are no inline scripts, no inline styles and no third-party requests. (lint)
+- **One rule for alike cases.** Extend the part or the rule that is there before adding a special case, or a
+  mark that someone has to remember.
+- **A fix starts with a test that fails** without it. Never weaken or skip a test to pass.
 - **Enforce a rule where an agent meets it:** types first, then lint, then a test. The message says what to
   do instead. A new rule is seen failing once before it is trusted.
 
@@ -38,6 +43,9 @@ run it and where things go. Read `docs/design.md` before changing how anything l
 Pushing runs the first one, and looks for private words. Don't go around it with `--no-verify`. If it
 finds a word, take it out of the commit itself, and never repeat it in a message or a pull request.
 Say which checks you could not run.
+
+`main` takes only pull requests whose checks pass. Commits and pull requests name no tool: no
+`Co-Authored-By` for an agent, and no "generated with" line.
 
 ## What goes in this file
 
