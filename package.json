@@ -1,19 +1,38 @@
 {
-  "name": "zurfyx.github.io",
-  "version": "0.1.0",
+  "name": "rovira.sh",
+  "version": "0.0.0",
   "private": true,
-  "devDependencies": {
-    "react-scripts": "0.8.1"
-  },
-  "dependencies": {
-    "font-awesome": "^4.7.0",
-    "react": "^15.4.1",
-    "react-dom": "^15.4.1"
+  "description": "The personal site of Gerard Rovira",
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test --env=jsdom",
-    "eject": "react-scripts eject"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler dev",
+    "check": "astro check",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "images": "node scripts/images.ts",
+    "dots": "node scripts/dots.ts",
+    "answers": "node scripts/answers.ts"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.3",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.2"
   }
 }

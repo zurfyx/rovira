@@ -1,0 +1,407 @@
+/* One ruled list on every page: a narrow margin says when, the wide column says what. */
+@font-face {
+  font-family: Inter;
+  src: url('../assets/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --paper: #fcfbf9;
+  --ink: #141518;
+  --text: #33363c;
+  --quiet: #666a72;
+  --line: #e6e3dc;
+  --next: #0b7048;
+  --dot: #7d8087;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1012;
+    --ink: #f2f2f3;
+    --text: #c8cbd0;
+    --quiet: #979ba4;
+    --line: #2a2c31;
+    --next: #5fce9b;
+    --dot: #8d929c;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font:
+    400 1rem/1.6 Inter,
+    system-ui,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.page {
+  width: min(63.5rem, 100% - 2.5rem);
+  margin: 0 auto;
+}
+.col {
+  container-type: inline-size;
+  min-width: 0;
+}
+.cols {
+  display: grid;
+}
+@media (min-width: 1080px) {
+  .cols {
+    grid-template-columns: 45rem 13.5rem;
+    column-gap: 5rem;
+  }
+  .cols > .col {
+    grid-column: 1;
+  }
+}
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 2px solid var(--next);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.375rem;
+  padding: 1.5rem 0 0;
+  font-size: 0.9375rem;
+}
+.top a {
+  padding: 0.5rem 0;
+  color: var(--quiet);
+  text-decoration: none;
+}
+.top a:hover {
+  color: var(--ink);
+}
+.top a[aria-current] {
+  color: var(--ink);
+}
+.top .me {
+  color: var(--ink);
+  font-weight: 600;
+}
+.top .gap {
+  flex: 1;
+}
+@media (max-width: 480px) {
+  .top {
+    gap: 0 0.875rem;
+    font-size: 0.875rem;
+  }
+  /* The name on one line, the pages on the next. */
+  .top .gap {
+    flex: 0 0 100%;
+  }
+}
+
+/* The name is exactly as wide as the list under it. Other pages open with a sentence. */
+h1 {
+  color: var(--ink);
+  font-size: 16.8cqi;
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  margin: clamp(2.5rem, 11cqi, 5.5rem) 0 clamp(1.5rem, 5cqi, 2.5rem) -0.055em;
+  white-space: nowrap;
+}
+h1.say {
+  font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  white-space: normal;
+  text-wrap: balance;
+  max-width: 19ch;
+  margin-left: -0.03em;
+}
+h1.long {
+  font-size: clamp(2.125rem, 7.4cqi, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  white-space: normal;
+  text-wrap: balance;
+  margin-left: -0.03em;
+}
+.lead {
+  font-size: clamp(1.125rem, 2.9cqi, 1.3125rem);
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  max-width: 36rem;
+}
+.lead + .lead {
+  margin-top: 0.8em;
+}
+
+.list {
+  margin-top: clamp(2.5rem, 8vw, 4rem);
+  border-bottom: 1px solid var(--line);
+}
+.row {
+  scroll-margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding: 1.125rem 0;
+  display: grid;
+  gap: 0.375rem 1.5rem;
+}
+.row > h2 {
+  margin: 0;
+  color: var(--quiet);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.row > h2.next {
+  color: var(--next);
+  font-weight: 600;
+}
+.row > ul > li + li {
+  margin-top: 1rem;
+}
+/* Features get more room. */
+.row li.feature:not(:first-child) {
+  margin-top: 2.5rem;
+}
+.row li.feature:not(:last-child) {
+  margin-bottom: 2.5rem;
+}
+.feature h3 {
+  font-size: 1.3125rem;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+/* What it was part of sits right under the title, and close to what follows. */
+.row .part {
+  color: var(--ink);
+}
+.feature .part + p {
+  margin-top: 0.25rem;
+}
+.feature p:not(.part) + p {
+  margin-top: 0.5rem;
+}
+.feature .shot,
+.feature .figure {
+  display: block;
+  margin-top: 1rem;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 0 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  .shot img.bright {
+    filter: brightness(0.88);
+  }
+}
+h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+}
+li p {
+  color: var(--quiet);
+  max-width: 35rem;
+}
+/* A line is a title and a few words. */
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+}
+.line h3 {
+  font-weight: 400;
+}
+.row > ul > .line + .line {
+  margin-top: 0.375rem;
+}
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.125rem;
+}
+.go a {
+  padding: 0.25rem 0;
+}
+@container (min-width: 34rem) {
+  .row {
+    grid-template-columns: 6.5rem 1fr;
+  }
+}
+/* The side list: jump to a year, or to the contact links at the bottom. Only where there is room for it. */
+.toc {
+  display: none;
+}
+@media (min-width: 1080px) {
+  .toc {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    align-self: start;
+    position: sticky;
+    top: 2rem;
+    margin-top: 4rem;
+    font-size: 0.9375rem;
+  }
+  .toc a {
+    display: block;
+    padding: 0.25rem 0;
+    color: var(--quiet);
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .toc a:hover,
+  .toc a[aria-current] {
+    color: var(--ink);
+  }
+  .toc a[aria-current] {
+    font-weight: 600;
+  }
+  .toc a::after {
+    content: attr(data-name);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 600;
+  }
+  .toc li:last-child {
+    margin-top: 0.75rem;
+  }
+}
+
+/* The end of every page. It stands apart: no hairlines, and room above. */
+footer {
+  padding: clamp(5rem, 14vw, 8.5rem) 0 2rem;
+}
+#contact {
+  scroll-margin-top: 4rem;
+}
+#contact h2 {
+  margin: 0 0 0.375rem;
+  color: var(--ink);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+}
+.small {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+.small > * {
+  padding: 0.25rem 0;
+}
+.small a {
+  color: inherit;
+  text-decoration: none;
+}
+.small a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+/* Moving between pages: the name shrinks into the corner, and the title you clicked travels. */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+h1.name {
+  width: fit-content;
+}
+h1.name,
+.me span {
+  view-transition-name: me;
+}
+.me span {
+  display: block;
+  line-height: 0.95;
+  padding: 0.3em 0;
+}
+h3,
+h1[data-item],
+[data-travels] {
+  width: fit-content;
+}
+[data-travels] {
+  display: block;
+}
+::view-transition-group(*) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+::view-transition-old(me),
+::view-transition-new(me) {
+  height: 100%;
+  width: auto;
+}
+::view-transition-old(me),
+::view-transition-old(item) {
+  animation-duration: 0.12s;
+}
+::view-transition-new(me),
+::view-transition-new(item) {
+  animation-duration: 0.16s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .toc a {
+    transition: color 0.15s;
+  }
+}
+.nb {
+  white-space: nowrap;
+}

@@ -1,0 +1,43 @@
+# Design
+
+One idea carries the site: a ruled list, with a narrow margin that says when and a wide column that
+says what.
+
+- **The name is the only huge thing.** On the home page it is exactly as wide as the list under it.
+  Other pages open with a plain title, such as Talks.
+- **Rows with hairlines, not cards.** No boxes, no tinted panels, no rows of statistics, no small
+  capitals above headings.
+- **Contact stands apart.** Every page ends with it, below the list and never as a row of it: no
+  hairlines, room above, one sentence. The full name is in small print under it.
+- **One accent, green, for what is next or where you are.** Everything else is ink on paper. Colours
+  are the tokens at the top of `src/styles/global.css`, and the dark ones are chosen, not inverted.
+- **Motion answers the reader.** The globe moves with the scroll. A title you click travels to its
+  place on the next page. Nothing moves by itself, and all of it stops for people who ask for less
+  motion.
+- **Pictures show the product.** Real screenshots, light and dark.
+- **Every project gets the same entry.** What has no good screenshot gets a drawing of what it does, in
+  the map's dots and rings. Projects are never nested in one another.
+- **Lines stay under about 70 characters.**
+
+The Work page is one flat list. The title of a row is what I worked on. On a wide screen the column beside
+it says which company that was, once, and the name stays while its jobs go by. The hairline reaches across
+only where the company changes. With no room for the column, each row says the company itself.
+
+On a phone the margin moves above its row, the side list goes away, and the globe stays at the top while
+the text passes under it.
+
+## Features, highlights and lines
+
+The home page lists everything, newest first. How much room an event gets is its rank.
+
+| Rank          | What it looks like                 | What gets it                                                    | In `events`                   |
+| ------------- | ---------------------------------- | --------------------------------------------------------------- | ----------------------------- |
+| **Feature**   | Bigger title, description, picture | The two or three things to remember me by. At most one per year | `picture`                     |
+| **Highlight** | Bold title, description            | Something a stranger can open, or joining a company             | Neither `picture` nor `short` |
+| **Line**      | Title and a few words, on one line | Everything else, and every job that isn't a highlight           | `short`                       |
+
+- To add an event, start with a line. Move it up only if it beats something already there.
+- If everything stands out, nothing does. When a year has four highlights, turn one into a line.
+- Name the thing first, then what I did to it and where it ended up. Name what a team does, not the team:
+  outsiders don't know team names.
+- Rank is only for the home page. The map says the same amount about every event.

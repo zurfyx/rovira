@@ -1,0 +1,26 @@
+---
+import type { Event, Item } from '../content/site.ts';
+import { html } from '../lib/rich.ts';
+
+type Props = {
+  item: Item & Partial<Pick<Event, 'travels' | 'then' | 'part'>>;
+  /** Said before `part`, where there is no room for it beside the row. */
+  at?: string;
+};
+const { title, text, href, travels, then, part } = Astro.props.item;
+const { at } = Astro.props;
+---
+
+<h3>{href ? <a href={href}>{title}</a> : title}</h3>
+{part && (
+  <p class="part">
+    {at && <span class="at">{at}. </span>}
+    <Fragment set:html={html(part)} />
+  </p>
+)}
+{text && (
+  <p>
+    {travels ? <span data-travels>{text}</span> : <Fragment set:html={html(text)} />}
+    {then}
+  </p>
+)}

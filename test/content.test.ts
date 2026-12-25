@@ -1,0 +1,80 @@
+import { describe, expect, test } from 'vitest';
+import {
+  answerCount,
+  answers,
+  events,
+  more,
+  type PageId,
+  pages,
+  places,
+  projects,
+  work,
+  years,
+} from '../src/content/site.ts';
+import { llms, markdown } from '../src/lib/markdown.ts';
+
+const ids = Object.keys(pages) as PageId[];
+
+test('events are in order, and so are the places they happened in', () => {
+  const when = (y: string) => (y === 'Next' ? Infinity : Number(y));
+  const order = events.map((e) => when(e.year));
+  expect(order).toEqual(order.toSorted((a, b) => a - b));
+  expect([...new Set(events.map((e) => e.place))]).toEqual(places.map((p) => p.id));
+});
+
+test('the home page has one row for each year, newest first', () => {
+  expect(years.map((y) => y.year)).toEqual([...new Set(years.map((y) => y.year))]);
+  expect(years[0].year).toBe('Next');
+});
+
+test('an event on the home page has one rank, and at most one feature a year', () => {
+  expect(events.filter((e) => e.picture && e.short)).toEqual([]);
+  for (const y of years) expect(y.events.filter((e) => e.picture).length).toBeLessThanOrEqual(1);
+});
+
+test('a company is beside its jobs, never the title of one', () => {
+  for (const w of work) expect(w.title).not.toBe(w.company);
+});
+
+test('a link to a project names one that exists', () => {
+  const known = [
+    ...[...projects, ...more.items].map((p) => `/projects#${p.id}`),
+    ...work.map((w) => `/work#${w.id}`),
+  ];
+  const used = events.flatMap((e) =>
+    e.href?.includes('#') && e.href.startsWith('/') ? [e.href] : [],
+  );
+  expect(known).toEqual(expect.arrayContaining(used));
+});
+
+describe.each(ids)('%s', (id) => {
+  test('has a title and description that search results show whole', () => {
+    expect(pages[id].title.length).toBeLessThanOrEqual(70);
+    expect(pages[id].description.length).toBeLessThanOrEqual(165);
+  });
+  test('has a Markdown version with absolute links', () => {
+    expect(markdown(id)).toMatch(/^# .+\n/);
+    expect(markdown(id)).not.toMatch(/\]\((?!https:\/\/)/);
+    expect(markdown(id)).not.toContain('undefined');
+  });
+});
+
+test('llms.txt lists every page and project', () => {
+  for (const id of ids) expect(llms()).toContain(pages[id].description);
+  for (const p of [...projects, ...more.items]) {
+    const url = p.source ?? ('site' in p ? p.site : undefined);
+    expect(url).toBeDefined();
+    expect(llms()).toContain(url);
+  }
+});
+
+test('no em dashes in the text', () => {
+  expect(ids.map(markdown).join('') + llms()).not.toContain('—');
+});
+
+test('every Stack Overflow topic has been counted, and links to no more answers than it has', () => {
+  for (const t of answers.topics) {
+    expect(answerCount(t.id), t.name).toBeGreaterThan(0);
+    expect(t.picks.length, t.name).toBeLessThanOrEqual(answerCount(t.id));
+  }
+});

@@ -1,0 +1,55 @@
+---
+import Figure from '../components/Figure.astro';
+import Item from '../components/Item.astro';
+import Toc from '../components/Toc.astro';
+import { person, years } from '../content/site.ts';
+import Page from '../layouts/Page.astro';
+import { html } from '../lib/rich.ts';
+---
+
+<Page id="home">
+  <div class="cols">
+    <div class="col">
+      <h1 class="name">{person.name}</h1>
+      {person.intro.map((p) => (
+        <p class="lead" set:html={html(p)} />
+      ))}
+    </div>
+    <div class="col">
+      <div class="list">
+        {years.map((y) => (
+          <section class="row" id={y.id}>
+            <h2 class:list={{ next: y.id === 'next' }}>{y.year}</h2>
+            <ul>
+              {y.events.map((e) => (
+                <li class:list={{ feature: e.picture, line: e.short }}>
+                  {e.short ? (
+                    <>
+                      <h3>{e.href ? <a href={e.href}>{e.title}</a> : e.title}</h3> <p>{e.short}</p>
+                    </>
+                  ) : (
+                    <>
+                      <Item item={e} />
+                      {e.more && <p>{e.more}</p>}
+                      {e.links && (
+                        <p class="go">
+                          {e.links.map((l) => (
+                            <a href={l.url}>{l.name}</a>
+                          ))}
+                        </p>
+                      )}
+                      {e.picture && (
+                        <Figure id={e.picture} sizes="(min-width: 760px) 592px, 100vw" />
+                      )}
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+    <Toc items={years.map((y) => ({ id: y.id, name: y.year }))} />
+  </div>
+</Page>

@@ -1,0 +1,15 @@
+---
+// Smaller projects, two to a row.
+import type { more } from '../content/site.ts';
+import Item from './Item.astro';
+
+type Props = { items: typeof more.items };
+---
+
+<ul class="parts">
+  {Astro.props.items.map((p) => (
+    <li id={p.id} data-item>
+      <Item item={{ title: p.name, text: p.text, href: p.source }} />
+    </li>
+  ))}
+</ul>

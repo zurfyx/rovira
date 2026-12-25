@@ -1,0 +1,58 @@
+---
+// One Enter and one word typed at the same moment, under two ways of storing the paragraph.
+// The first state is worked out here by the code the page runs, so it is right without scripts.
+import '../styles/merge.css';
+import { merge, type Result } from '../lib/sequence.ts';
+
+type Props = { text: string; enter: number; type: number; word: string };
+const { text, enter, type, word } = Astro.props;
+const words = text.split(' ');
+const { tree, flat } = merge(words, enter, type, word);
+---
+
+{/* prettier-ignore */}
+<div class="merge" data-merge data-text={text} data-enter={enter} data-type={type} data-word={word}>
+  <div class="pair">
+    <div>
+      <p class="who" id="who-enter">One person presses Enter here</p>
+      <div class="doc pick" data-enter-at role="group" aria-labelledby="who-enter">
+        {[...words.slice(0, enter), '↵', ...words.slice(enter)].join(' ')}
+      </div>
+    </div>
+    <div>
+      <p class="who">
+        <label for="word">Someone else types</label>
+        <input id="word" value={word} maxlength="14" autocomplete="off" spellcheck="false" />
+        here
+      </p>
+      <div class="doc pick" data-type-at role="group" aria-label="Where the other person types">
+        {words.slice(0, type).join(' ')} <mark>{word}</mark> {words.slice(type).join(' ')}
+      </div>
+    </div>
+  </div>
+  <div class="pair results">
+    {
+      [
+        { id: 'tree', name: 'Stored as a tree', how: 'Enter copies the rest of the paragraph into a new one.', result: tree, wrote: `Enter rewrote ${tree.wrote} characters` },
+        { id: 'flat', name: 'Stored as one line of text', how: 'Enter adds a marker. No text moves.', result: flat, wrote: 'Enter added 1 marker' },
+      ].map(({ id, name, how, result, wrote }: { id: string; name: string; how: string; result: Result; wrote: string }) => (
+        <div>
+          <h3>{name}</h3>
+          <p class="how">{how}</p>
+          <div class="doc" data-result={id}>
+            {result.lines.map((l) => <p>{l.map((r) => (r.kind === 'typed' ? <Fragment><mark>{r.s.trim()}</mark>{' '}</Fragment> : r.s))}</p>)}
+          </div>
+          <p class="wrote" data-wrote={id}>{wrote}</p>
+          <p class="stored" data-stored={id} aria-hidden="true" />
+        </div>
+      ))
+    }
+  </div>
+  <p class="verdict" data-verdict aria-live="polite">
+    “{word}” was typed into text that was being copied somewhere else, so it stayed behind in the wrong paragraph.
+  </p>
+</div>
+
+<script>
+  import '../scripts/merge.ts';
+</script>

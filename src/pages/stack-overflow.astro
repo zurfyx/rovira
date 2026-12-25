@@ -1,0 +1,38 @@
+---
+import Crowd from '../components/Crowd.astro';
+import { answerCount, answers, answerUrl, pages } from '../content/site.ts';
+import Page from '../layouts/Page.astro';
+import { html } from '../lib/rich.ts';
+import '../styles/answers.css';
+---
+
+<Page id="stack-overflow">
+  <div class="cols">
+    <div class="col">
+      <h1 class="say">{pages['stack-overflow'].heading}</h1>
+      <p class="lead" set:html={html(answers.lead)} />
+      <p class="key">{answers.key}</p>
+      <div class="answers">
+        {answers.topics.map((t) => (
+          <section id={t.id}>
+            <Crowd count={answerCount(t.id)} picked={t.picks.length} />
+            <div>
+              <h2>{t.name}</h2>
+              <p class="count">{answerCount(t.id)} answers</p>
+              {t.text && <p set:html={html(t.text)} />}
+              {t.picks.length > 0 && (
+                <ul>
+                  {t.picks.map((p) => (
+                    <li>
+                      <a href={answerUrl(p.id)}>{p.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</Page>
