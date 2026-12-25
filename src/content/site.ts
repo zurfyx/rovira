@@ -25,18 +25,15 @@ export const person = {
 
 export const contact = [
   { name: 'GitHub', url: 'https://github.com/zurfyx' },
-  { name: 'npm', url: 'https://www.npmjs.com/~zurfyx' },
-  { name: 'X', url: 'https://x.com/zurfyx' },
   { name: 'Reddit', url: 'https://www.reddit.com/user/zurfyx/submitted/' },
+  { name: 'X', url: 'https://x.com/zurfyx' },
   { name: 'Stack Overflow', url: 'https://stackoverflow.com/users/2013580/gerard-rovira' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/gerard-rovira/' },
 ];
-const [github, npm, x, reddit, stackOverflow, linkedin] = contact.map(
-  (c) => `[${c.name}](${c.url})`,
-);
+const [github, reddit, x, stackOverflow, linkedin] = contact.map((c) => `[${c.name}](${c.url})`);
 const EMAIL = 'gerard.rovira.sanchez@gmail.com';
 /** The end of every page. */
-export const findMe = `[Email me](mailto:${EMAIL}), or find ${person.handle} on ${github}, ${npm}, ${x} and ${reddit}, and ${person.name} on ${stackOverflow} and ${linkedin}.`;
+export const findMe = `You can find me as ${person.handle} on ${github}, ${reddit} and ${x}, as ${person.name} on ${stackOverflow} and ${linkedin}, or by [email](mailto:${EMAIL}).`;
 
 const FOSDEM =
   'https://fosdem.org/2027/schedule/event/fosdem-2027-11091-rebuilding-lexical-s-real-time-collaboration-on-yjs-14/';

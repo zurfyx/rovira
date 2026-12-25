@@ -71,8 +71,9 @@ under the Open Font License, in `src/assets/OFL.txt`.
 
 ## Links have to earn their place
 
-The contact line has an email address for anyone without an account, and the places I use. Medium is not in it:
-both articles there are on the Writing page. The Reddit link opens my posts.
+The contact line has the places I use, and an email address for anyone without an account. npm is not in
+it, because it adds little to GitHub, nor Medium, because both articles there are on the Writing page. The
+Reddit link opens my posts.
 
 A link goes to something worth reading. A product is named without one when its page says little.
 
