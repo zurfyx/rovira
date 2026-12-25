@@ -102,7 +102,8 @@ const bodies: Record<PageId, () => string> = {
         .map((l) => `- [${l.name}](${l.url})`)
         .join('\n'),
       '## The problem',
-      'One person presses Enter. At the same moment, someone else types a word further on. Stored as a tree, Enter copies the rest of the paragraph into a new one, so the word stays behind in the wrong paragraph. Stored as one line of text, Enter adds a marker, no text moves, and the word lands where it was typed.',
+      talk.problem,
+      'One small example: someone presses Enter at the same moment that someone else types a word further on. Stored as a tree, Enter copies the rest of the paragraph into a new one, so the word stays behind in the wrong paragraph. Stored as one line of text, Enter adds a marker, no text moves, and the word lands where it was typed.',
       ...talk.sections.map((s) => join(`## ${s.name}`, s.items.map(line).join('\n'))),
     ),
 };

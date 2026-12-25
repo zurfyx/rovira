@@ -45,6 +45,8 @@ export const talk = {
     { name: 'Code', url: 'https://github.com/meta/lexical/tree/main/packages/lexical-y' },
     { name: 'Docs', url: 'https://lexical.dev/docs/collaboration/y' },
   ],
+  problem:
+    'People and AI agents now write in the same document at the same time. An agent can split paragraphs, add links and change headings while you type, and your words have to stay where you typed them. @lexical/y rebuilds Lexical’s real-time collaboration for that.',
   sections: [
     {
       id: 'covers',
@@ -90,20 +92,6 @@ export const talk = {
           href: 'https://github.com/yjs/yjs',
         },
         { title: 'Slides and video', text: 'Slides on the day, video after.' },
-      ],
-    },
-    {
-      id: 'room',
-      name: 'Same room',
-      items: [
-        {
-          title: '15:00, Marijn Haverbeke',
-          text: 'Document and change model in ProseMirror and Wordgard.',
-        },
-        {
-          title: '15:20, Kevin Jahns',
-          text: 'Yjs v14: deltas, attributions, keeping track of changes.',
-        },
       ],
     },
   ] satisfies { id: string; name: string; items: Item[] }[],
