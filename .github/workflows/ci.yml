@@ -1,5 +1,11 @@
 name: CI
 
+# Cloudflare builds and deploys the site itself: main to rovira.sh, every other branch to a preview.
+# So nothing here deploys, and no job holds a credential.
+#
+# Every action and image is pinned to a full hash, with its version beside it. Dependabot proposes
+# the new versions of the actions.
+
 on:
   pull_request:
   push:
@@ -12,21 +18,25 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
-# Cloudflare builds and deploys the site itself: main to rovira.sh, every other branch to a preview.
 jobs:
   static:
-    name: static (types + format + tests)
+    name: static (types + lint + format + tests)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - id: install
         run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm format:check
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm test
@@ -35,14 +45,51 @@ jobs:
   e2e:
     name: e2e (the built site in Chromium)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The browser comes with the image, so nothing is downloaded. Its version is the one of
+    # @playwright/test in package.json: a test holds the two together.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      options: --user 1001
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
+
+  secrets:
+    # Keys, tokens and internal addresses, in every commit. The rules are in .gitleaks.toml.
+    name: secrets (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: >-
+          docker run --rm --volume "$PWD:/repo:ro" --workdir /repo
+          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git --no-banner --redact --verbose
+
+  workflows:
+    # Checks this directory: unpinned actions, too many permissions, credentials left behind.
+    name: workflows (zizmor)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false
+          persona: pedantic
+          version: 1.31.1

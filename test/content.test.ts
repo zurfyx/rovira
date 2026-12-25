@@ -32,6 +32,13 @@ test('an event on the home page has one rank, and at most one feature a year', (
   for (const y of years) expect(y.events.filter((e) => e.picture).length).toBeLessThanOrEqual(1);
 });
 
+test('a year has at most three highlights', () => {
+  for (const y of years) {
+    const highlights = y.events.filter((e) => !e.picture && !e.short).map((e) => e.title);
+    expect(highlights.length, `${y.year}: give one of ${highlights} a \`short\``).toBeLessThan(4);
+  }
+});
+
 test('a company is beside its jobs, never the title of one', () => {
   for (const w of work) expect(w.title).not.toBe(w.company);
 });

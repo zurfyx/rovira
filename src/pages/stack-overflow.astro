@@ -19,7 +19,7 @@ import '../styles/answers.css';
           <Crowd count={answerCount(t.id)} picked={t.picks.length} />
           <div>
             <h2>{t.name}</h2>
-            <p class="count">{answerCount(t.id)} answers</p>
+            <p class="count">{answers.count(answerCount(t.id))}</p>
             {t.text && <p set:html={html(t.text)} />}
             {t.picks.length > 0 && (
               <ul>

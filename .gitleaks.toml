@@ -1,0 +1,10 @@
+title = "rovira.sh"
+
+[extend]
+useDefault = true
+
+# Addresses that only work inside a company. Pasted by accident, they say where something came from.
+[[rules]]
+id = "internal-address"
+description = "A link that only works inside a company"
+regex = '''(?i)\b(?:[a-z0-9-]+\.)*(?:internalfb\.com|fburl\.com|intern\.facebook\.com|thefacebook\.com|workplace\.com/groups)\b'''

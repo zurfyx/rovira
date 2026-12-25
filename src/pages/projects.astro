@@ -2,7 +2,7 @@
 import Title from '../components/Title.astro';
 import Figure from '../components/Figure.astro';
 import Parts from '../components/Parts.astro';
-import { more, pages, projects } from '../content/site.ts';
+import { more, pages, projectLinks, projects } from '../content/site.ts';
 import Page from '../layouts/Page.astro';
 import { html } from '../lib/rich.ts';
 import '../styles/projects.css';
@@ -22,13 +22,13 @@ const sizes = '(min-width: 1060px) 588px, (min-width: 860px) 58vw, 100vw';
           <p class="go">
             {p.site && <a href={p.site}>{p.site.replace('https://', '')}</a>}
             {p.source && (
-              <a href={p.source} aria-label={`Source of ${p.name}`}>
-                Source
+              <a href={p.source} aria-label={`${projectLinks.source} of ${p.name}`}>
+                {projectLinks.source}
               </a>
             )}
             {p.reddit && (
-              <a href={p.reddit} aria-label={`${p.name} on Reddit`}>
-                Reddit
+              <a href={p.reddit} aria-label={`${p.name} on ${projectLinks.reddit}`}>
+                {projectLinks.reddit}
               </a>
             )}
           </p>

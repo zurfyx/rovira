@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import Title from '../components/Title.astro';
+import { notFound, person } from '../content/site.ts';
+import { html } from '../lib/rich.ts';
 ---
 
 <!doctype html>
@@ -8,24 +10,22 @@ import Title from '../components/Title.astro';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Not found, Gerard Rovira</title>
+    <title>{notFound.title}</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <div class="page">
       <header>
-        <nav class="top" aria-label="Site">
+        <nav class="top">
           <a class="me" href="/">
-            <span>Gerard Rovira</span>
+            <span>{person.name}</span>
           </a>
         </nav>
       </header>
       <main>
-        <Title text="This page isn’t on the map" />
-        <p class="lead">
-          <a href="/">Start from the beginning</a>, or <a href="/map">see where everything is</a>.
-        </p>
+        <Title text={notFound.heading} />
+        <p class="lead" set:html={html(notFound.lead)} />
       </main>
     </div>
   </body>

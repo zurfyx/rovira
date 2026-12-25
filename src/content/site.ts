@@ -29,6 +29,9 @@ const [github, npm, medium, stackOverflow, linkedin] = contact.map((c) => `[${c.
 /** The end of every page. */
 export const findMe = `I’m ${person.handle} on ${github}, ${npm} and ${medium}, and ${person.name} on ${stackOverflow} and ${linkedin}.`;
 
+const FOSDEM =
+  'https://fosdem.org/2027/schedule/event/fosdem-2027-11091-rebuilding-lexical-s-real-time-collaboration-on-yjs-14/';
+
 export const talk = {
   title: 'Rebuilding Lexical’s real-time collaboration on Yjs 14',
   event: 'FOSDEM 2027',
@@ -37,16 +40,31 @@ export const talk = {
   when: 'Saturday 30 January 2027, 15:40 to 15:55, room UB4.136',
   start: '2027-01-30T15:40:00+01:00',
   end: '2027-01-30T15:55:00+01:00',
+  lead: 'A talk by Gerard Rovira at FOSDEM 2027 in Brussels.',
   description:
     'Gerard Rovira’s FOSDEM 2027 talk on @lexical/y: why Lexical stores shared documents as flat text on Yjs 14, what it cost, and how old documents stay readable.',
-  url: 'https://fosdem.org/2027/schedule/event/fosdem-2027-11091-rebuilding-lexical-s-real-time-collaboration-on-yjs-14/',
   quick: [
+    { name: 'FOSDEM page', url: FOSDEM },
     { name: 'Live demo', url: 'https://jot.rovira.sh' },
     { name: 'Code', url: 'https://github.com/meta/lexical/tree/main/packages/lexical-y' },
     { name: 'Docs', url: 'https://lexical.dev/docs/collaboration/y' },
   ],
-  problem:
-    'People and AI agents now write in the same document at the same time. An agent can split paragraphs, add links and change headings while you type, and your words have to stay where you typed them. @lexical/y rebuilds Lexical’s real-time collaboration for that.',
+  url: FOSDEM,
+  problem: {
+    id: 'demo',
+    name: 'The problem',
+    text: 'People and AI agents now write in the same document at the same time. An agent can split paragraphs, add links and change headings while you type, and your words have to stay where you typed them. @lexical/y rebuilds Lexical’s real-time collaboration for that.',
+    /** Said above the demo. The Markdown version has no demo, so there it is told instead. */
+    example:
+      'One small example: someone presses Enter at the same moment that someone else types a word. Tap any gap to change where.',
+    told: 'One small example: someone presses Enter at the same moment that someone else types a word further on. Stored as a tree, Enter copies the rest of the paragraph into a new one, so the word stays behind in the wrong paragraph. Stored as one line of text, Enter adds a marker, no text moves, and the word lands where it was typed.',
+    demo: {
+      text: 'The meeting moves to Thursday because the room is booked.',
+      enter: 5,
+      type: 7,
+      word: 'small',
+    },
+  },
   sections: [
     {
       id: 'covers',
@@ -122,6 +140,9 @@ export const videos = [
     youtube: 'Ybi0d0ispVc',
   },
 ].map((v) => ({ ...v, url: `https://www.youtube.com/watch?v=${v.youtube}` }));
+
+/** The links beside a project's own site. */
+export const projectLinks = { source: 'Source', reddit: 'Reddit' } as const;
 
 export type Project = {
   id: string;
@@ -400,6 +421,9 @@ const points = `${Math.floor(reputation / 1000)},000 points`;
 const rank = `top ${top}%`;
 export const answers = {
   lead: `I’m in the ${rank} on ${stackOverflow}, with ${points} and ${total} answers. Here they are by topic, with the ones worth reading.`,
+  /** Its row on the Writing page. */
+  row: 'Answers',
+  count: (n: number) => `${n} answers`,
   short: `In the ${rank}, with ${points} and ${total} answers.`,
   key: `Each dot is an answer. The green ones are linked here. Counted in ${new Date(`${checked}-15`).toLocaleString('en', { month: 'long', year: 'numeric' })}.`,
   topics: [
@@ -772,6 +796,8 @@ export const pages = {
     name: 'Talks',
     title: 'Talks by Gerard Rovira',
     heading: 'Talks',
+    columns: ['Talk', 'Date', 'Where'],
+    next: 'Next',
     description:
       'Talks and interviews by Gerard Rovira of Meta. Next: rebuilding Lexical’s real-time collaboration on Yjs 14, at FOSDEM in Brussels on 30 January 2027.',
   },
@@ -781,6 +807,7 @@ export const pages = {
     title: 'Where it happened, a map by Gerard Rovira',
     heading: 'From Lleida to New York',
     lead: 'Everything on this site, by where it happened. Scroll to travel.',
+    places: 'Places',
     description:
       'Gerard Rovira’s work by place, newest first: Brussels for FOSDEM in January 2027, then New York, London, Amsterdam and Lleida. Scroll to travel.',
   },
@@ -793,3 +820,10 @@ export const pages = {
   },
 } as const;
 export type PageId = keyof typeof pages;
+
+/** What a missing page says. */
+export const notFound = {
+  title: `Not found, ${person.name}`,
+  heading: 'This page isn’t on the map',
+  lead: '[Start from the beginning](/), or [see where everything is](/map).',
+};

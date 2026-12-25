@@ -13,6 +13,7 @@ import {
   pages,
   person,
   places,
+  projectLinks,
   projects,
   talk,
   videos,
@@ -43,8 +44,8 @@ const projectLines = [
   ...projects.map((p) =>
     [
       `- ${link(p.name, p.site ?? p.source)}: ${p.text} ${p.when}.`,
-      p.site && p.source && link('Source', p.source),
-      p.reddit && link('Reddit', p.reddit),
+      p.site && p.source && link(projectLinks.source, p.source),
+      p.reddit && link(projectLinks.reddit, p.reddit),
     ]
       .filter(Boolean)
       .join(' '),
@@ -60,7 +61,7 @@ const writingLines = [
 ].join('\n');
 const answerLines = answers.topics.map((t) =>
   join(
-    `## ${t.name}, ${answerCount(t.id)} answers`,
+    `## ${t.name}, ${answers.count(answerCount(t.id))}`,
     ...(t.text ? [t.text] : []),
     t.picks.map((p) => `- ${link(p.title, answerUrl(p.id))}`).join('\n'),
   ),
@@ -97,13 +98,11 @@ const bodies: Record<PageId, () => string> = {
   fosdem: () =>
     join(
       `# ${talk.title}`,
-      `A talk by ${person.name} at ${talk.event} in ${talk.city}. ${talk.when}.`,
-      [{ name: 'FOSDEM page', url: talk.url }, ...talk.quick]
-        .map((l) => `- [${l.name}](${l.url})`)
-        .join('\n'),
-      '## The problem',
-      talk.problem,
-      'One small example: someone presses Enter at the same moment that someone else types a word further on. Stored as a tree, Enter copies the rest of the paragraph into a new one, so the word stays behind in the wrong paragraph. Stored as one line of text, Enter adds a marker, no text moves, and the word lands where it was typed.',
+      `${talk.lead} ${talk.when}.`,
+      talk.quick.map((l) => `- [${l.name}](${l.url})`).join('\n'),
+      `## ${talk.problem.name}`,
+      talk.problem.text,
+      talk.problem.told,
       ...talk.sections.map((s) => join(`## ${s.name}`, s.items.map(line).join('\n'))),
     ),
 };

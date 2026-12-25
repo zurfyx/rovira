@@ -19,13 +19,20 @@ pnpm build && pnpm preview  # the built site, as Cloudflare serves it
 | Command        | What it does                                                              |
 | -------------- | ------------------------------------------------------------------------- |
 | `pnpm check`   | Checks the types                                                          |
-| `pnpm test`    | Tests the content and the figure's merge                                  |
+| `pnpm lint`    | Checks the rules in `AGENTS.md` that a linter can see                     |
+| `pnpm test`    | Tests the content, the figures, and the rules lint can't see              |
+| `pnpm verify`  | The three above and the format, together                                  |
+| `pnpm private` | Looks for private words in what would be pushed                           |
 | `pnpm build`   | Builds the site into `dist/`                                              |
 | `pnpm e2e`     | Tests the built site in Chrome: links, accessibility, widths, the map     |
 | `pnpm format`  | Formats every file                                                        |
 | `pnpm images`  | Redraws the share pictures and the phone icon                             |
 | `pnpm dots`    | Rebuilds the map's dots from Natural Earth's coastlines                   |
 | `pnpm answers` | Recounts the Stack Overflow answers in each topic, and works out the rank |
+
+Pushing runs `pnpm private` and `pnpm verify` first. The private words are one per line in
+`~/.config/private-words.txt`, and never in this repository: a list of them here would publish them.
+Without that file the check says it was skipped.
 
 ## Change the site
 
