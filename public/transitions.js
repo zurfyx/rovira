@@ -24,6 +24,9 @@ async function travel(event, other) {
   const el = event.viewTransition && other && counterpart(other);
   if (!el) return;
   el.style.viewTransitionName = 'item';
+  // Back in a list, the title is smaller than it was (global.css).
+  if (event.type === 'pagereveal' && !el.matches('h1, h2'))
+    event.viewTransition.types?.add('shrinks');
   await event.viewTransition.finished.catch(() => {});
   el.style.viewTransitionName = '';
 }
