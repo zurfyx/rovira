@@ -46,6 +46,7 @@ holds words of its own, and `pnpm test` stops one that uses a part missing from 
 | My face, in the header                     | `Face`    |
 | A number of things, as a dot for each      | `Crowd`   |
 | The talk's demo of two edits at once       | `Merge`   |
+| Nothing, but counts visits to every page   | `Visits`  |
 
 `public/transitions.js` finds where a title travels to: the heading of what the link points to. A new page
 needs nothing for it.

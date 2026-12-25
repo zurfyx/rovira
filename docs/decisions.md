@@ -94,5 +94,26 @@ written oldest first, and turned around when shown.
 
 ## The map is drawn here, not by a map service
 
-It needs no key, sends nothing about the visitor to anyone, and downloads as a few kilobytes. The dots
+It needs no key, sends nothing about the visitor to a map service, and downloads as a few kilobytes. The dots
 come from Natural Earth's coastlines, which are in the public domain.
+
+## Visits are counted by one script from Cloudflare
+
+Every page loads Cloudflare Web Analytics, and it is the only thing that comes from outside the site. The
+content security policy allows that one script and the one address it reports to. It is the last script on
+a page, because scripts run in order and the others shouldn't wait for it. The Markdown versions and
+`llms.txt` have no script, so an agent that reads those is not counted.
+
+The tag is written by hand in `src/components/Visits.astro`. Cloudflare can add it by itself, but on the
+free plan it then goes on [every subdomain](https://developers.cloudflare.com/web-analytics/limits/) of
+rovira.sh, and what runs on a page should be what this repository says. The token in the tag is public: it
+only says which site is counted. jot.rovira.sh has the same one, and the dashboard tells them apart by
+their address.
+
+Cloudflare changes the script when it likes, so the tag
+[can't have an integrity hash](https://developers.cloudflare.com/web-analytics/faq/). The page trusts
+whatever that address serves.
+
+The script also counts a move inside a page as a new page, which suits apps that never load a second one.
+Here it would count every click on the side list, so the tag
+[turns that off](https://developers.cloudflare.com/web-analytics/get-started/web-analytics-spa/).
