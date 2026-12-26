@@ -22,6 +22,8 @@ says what.
   a thing for some of the events, and ends under Contact. It is one pixel wide and follows the scroll. Behind
   the pen the ink is wet, which is the accent, and dries to black. It belongs to the home page: other pages have their own pictures.
 - **Pictures show the product.** Real screenshots, light and dark.
+- **Every talk starts with a still from its recording**, in its own colours. One that is still to come has an
+  empty frame with its date, which the still replaces: `src/assets/talks/`, 16:9, named after the video.
 - **Every project gets the same entry.** What has no good screenshot gets a drawing of what it does, in
   the map's dots and rings. Projects are never nested in one another.
 - **Lines stay under about 70 characters.**
@@ -49,6 +51,7 @@ holds words of its own, and `pnpm test` stops one that uses a part missing from 
 | A small drawing beside an event            | `Drawing` |
 | Smaller projects, two to a row             | `Parts`   |
 | My face, in the header                     | `Face`    |
+| What starts a row of the Talks page        | `Still`   |
 | A number of things, as a dot for each      | `Crowd`   |
 | The talk's demo of two edits at once       | `Merge`   |
 | Nothing, but counts visits to every page   | `Visits`  |

@@ -81,6 +81,13 @@ where that goes depends on how the words wrap. The other pages don't repeat it.
 It used to start under the name, which left the margins of a wide window empty. Now it comes in from the left
 edge, flat. A wave and a loop were tried, and both took attention from the name.
 
+## Talks start with a picture
+
+The Talks page was a table of words, for the one thing here that people watch. The stills are kept in the
+repository, because the content security policy allows no images from YouTube, and a visit to this page is
+nobody else's business. They go to YouTube when clicked. Tinting them to match the page was tried, and
+looked worse than leaving them alone.
+
 ## Links have to earn their place
 
 The contact line has the places I use, and an email address for anyone without an account. npm is not in

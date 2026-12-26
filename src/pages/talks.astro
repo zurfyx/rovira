@@ -1,5 +1,6 @@
 ---
 import Columns from '../components/Columns.astro';
+import Still from '../components/Still.astro';
 import Title from '../components/Title.astro';
 import { pages, talk, videos } from '../content/site.ts';
 import Page from '../layouts/Page.astro';
@@ -20,6 +21,7 @@ import '../styles/talks.css';
       <tbody>
         <tr>
           <td>
+            <Still href={pages.fosdem.path} day={talk.day} time={talk.start.slice(11, 16)} />
             <strong>{talk.event}</strong>
             <span class="soon">{pages.talks.next}</span>
             <p>
@@ -36,6 +38,7 @@ import '../styles/talks.css';
         {videos.map((v) => (
           <tr>
             <td>
+              <Still href={v.url} youtube={v.youtube} />
               <strong>{v.event}</strong>
               <p>
                 <a href={v.url}>{v.title}</a>

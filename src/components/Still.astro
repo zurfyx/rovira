@@ -1,0 +1,47 @@
+---
+// What starts a row of the Talks page: a still from the recording, or an empty frame with the date of a talk
+// that is still to come. It says nothing the row doesn't, and opens what the title opens, so it is only for
+// the eyes and the pointer.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+type Props = { href: string } & ({ youtube: string } | { day: string; time: string });
+const { href, ...rest } = Astro.props;
+
+const files = import.meta.glob<ImageMetadata>('../assets/talks/*.jpg', {
+  eager: true,
+  import: 'default',
+});
+async function still(id: string) {
+  const src = files[`../assets/talks/${id}.jpg`];
+  if (!src) throw new Error(`Add src/assets/talks/${id}.jpg, a 16:9 still from the video`);
+  const widths = [320, 640, 1280].filter((w) => w <= src.width);
+  return getImage({ src, widths, width: widths.at(-1), format: 'webp', quality: 82 });
+}
+const image = 'youtube' in rest ? await still(rest.youtube) : undefined;
+---
+
+<a class:list={['still', { coming: !image }]} href={href} tabindex="-1" aria-hidden="true">
+  {image && (
+    <>
+      <img
+        src={image.src}
+        srcset={image.srcSet.attribute}
+        sizes="(min-width: 860px) 296px, 100vw"
+        alt=""
+        width="640"
+        height="360"
+      />
+      <svg viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="20"></circle>
+        <path d="M15.5 12.5 28 20 15.5 27.5z"></path>
+      </svg>
+    </>
+  )}
+  {'day' in rest && (
+    <>
+      <span class="day">{rest.day}</span>
+      <span class="time">{rest.time}</span>
+    </>
+  )}
+</a>
