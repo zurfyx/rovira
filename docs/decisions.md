@@ -78,6 +78,9 @@ things from the timeline keeps the page white, and gives a reason to scroll.
 The drawings are in the page itself, so they are there without scripts. The script adds what joins them, because
 where that goes depends on how the words wrap. The other pages don't repeat it.
 
+It used to start under the name, which left the margins of a wide window empty. Now it comes in from the left
+edge, in a wave: a straight way in looked like a border, and a loop took over from the name.
+
 The accent was green until then. It became light blue because the wet ink needed a colour, and two accents
 would be one too many.
 

@@ -18,9 +18,9 @@ says what.
 - **Motion answers the reader.** The globe moves with the scroll. A title you click travels to its
   place on the next page, wherever it leads, and the menu only fades. Nothing moves by itself, and all
   of it stops for people who ask for less motion.
-- **One line on the home page.** It leaves the name, draws a thing for some of the events, and ends under
-  Contact. It is one pixel wide and follows the scroll. Behind the pen the ink is wet, which is the accent,
-  and dries to black. It belongs to the home page: other pages have their own pictures.
+- **One line on the home page.** It comes in from the left edge of the window, runs under the name, draws
+  a thing for some of the events, and ends under Contact. It is one pixel wide and follows the scroll. Behind
+  the pen the ink is wet, which is the accent, and dries to black. It belongs to the home page: other pages have their own pictures.
 - **Pictures show the product.** Real screenshots, light and dark.
 - **Every project gets the same entry.** What has no good screenshot gets a drawing of what it does, in
   the map's dots and rings. Projects are never nested in one another.

@@ -143,6 +143,22 @@ test('for people who ask for less motion, the line is already drawn', async ({ p
   await expect.poll(() => unfinished(page)).toBe(0);
 });
 
+test('the line comes in from the left edge of the window', async ({ page }) => {
+  await page.goto('/');
+  const start = () =>
+    page
+      .locator('.line-between path')
+      .first()
+      .evaluate((path: SVGPathElement) => {
+        const { x, y } = path.getPointAtLength(0).matrixTransform(path.getScreenCTM()!);
+        return { x: Math.round(x), below: y > document.querySelector('h1')!.offsetTop };
+      });
+  await expect.poll(start).toEqual({ x: 0, below: true });
+  // It still does when the window changes, because the margin does too.
+  await page.setViewportSize({ width: 1728, height: 900 });
+  await expect.poll(start).toEqual({ x: 0, below: true });
+});
+
 test('no drawing lies over words', async ({ page }) => {
   for (const width of [320, 390, 768, 1080, 1280, 1728]) {
     await page.setViewportSize({ width, height: 800 });

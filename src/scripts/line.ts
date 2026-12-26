@@ -1,4 +1,5 @@
-// The home page's line: it leaves the name, draws each thing on the way down, and ends under Contact.
+// The home page's line: it comes in from the left edge of the window, runs under the name, draws each thing
+// on the way down, and ends under Contact.
 // It follows the scroll, and never stops half way through a drawing.
 
 // Its own module, so its names don't meet those of the other scripts.
@@ -103,7 +104,14 @@ function build() {
   const name = under(title);
   const size = parseFloat(getComputedStyle(title).fontSize);
   const y = name.y + size * (beside.matches ? -0.02 : 0.02);
-  const underline = `M${name.left + 2} ${y}L${(name.left + name.right) / 2} ${y + 2}`;
+  // It rises to the name in a wave, because a straight way in looks like a border. In the narrow margin of a
+  // phone a wave would only be a kink.
+  const edge = -origin().left;
+  const margin = name.left - edge;
+  const rise = margin < 48 ? 0 : Math.min(size * 0.9, margin * 0.26);
+  const underline =
+    `M${edge} ${y + rise}C${edge + margin * 0.45} ${y + rise * 1.2} ${name.left - margin * 0.4} ${y - 1} ${name.left} ${y}` +
+    `L${(name.left + name.right) / 2} ${y + 2}`;
 
   if (beside.matches) {
     const contact = under(document.querySelector('#contact h2')!);
@@ -137,17 +145,17 @@ function build() {
       `M${pen.x} ${pen.y}C${pen.x} ${pen.y + (end - pen.y) * 0.75} ${contact.right + 190} ${end} ${contact.right} ${end}L${contact.left + 1} ${end}`,
     );
   } else {
-    // With no room beside the list, it comes in from the edge of the screen for each drawing, and goes out.
+    // With no room beside the list, it comes in from the right edge for each drawing, and goes out.
     connect(`${underline}L${name.right} ${y - 1}`);
-    const edge = document.documentElement.clientWidth - origin().left;
+    const right = edge + document.documentElement.clientWidth;
     for (const { path, length, enter, leave, top, bottom, left, width } of drawings.map(ends)) {
       const from = total;
       connect(
-        `M${edge} ${top - 14}C${left + width * 0.8} ${top - 16} ${enter.x} ${top - 18} ${enter.x} ${enter.y}`,
+        `M${right} ${top - 14}C${left + width * 0.8} ${top - 16} ${enter.x} ${top - 18} ${enter.x} ${enter.y}`,
       );
       add(path, length);
       connect(
-        `M${leave.x} ${leave.y}C${leave.x} ${bottom + 16} ${left + width * 0.9} ${bottom + 14} ${edge} ${bottom + 12}`,
+        `M${leave.x} ${leave.y}C${leave.x} ${bottom + 16} ${left + width * 0.9} ${bottom + 14} ${right} ${bottom + 12}`,
       );
       whole.push({ from, to: total });
     }
