@@ -6,8 +6,10 @@ import {
   more,
   type PageId,
   pages,
+  person,
   places,
   projects,
+  talk,
   work,
   years,
 } from '../src/content/site.ts';
@@ -85,4 +87,11 @@ test('every Stack Overflow topic has been counted, and links to no more answers 
     expect(answerCount(t.id), t.name).toBeGreaterThan(0);
     expect(t.picks.length, t.name).toBeLessThanOrEqual(answerCount(t.id));
   }
+});
+
+test('the title of every page is its name, then mine', () => {
+  const { home, fosdem, ...rest } = pages;
+  for (const p of Object.values(rest)) expect(p.title).toBe(`${p.name} · ${person.name}`);
+  expect(home.title).toContain(person.name);
+  expect(fosdem.title).toContain(talk.title);
 });

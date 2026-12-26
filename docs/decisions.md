@@ -45,9 +45,12 @@ it was made in: a label says that.
 
 ## Titles are plain words
 
-Employment, Open source, Writing, Talks. Titles that describe the page in a sentence read like
+Work, Open source, Writing, Talks. Titles that describe the page in a sentence read like
 filler. If an opening line under a title is weak, there is none. The home page says who I am in two short
 sentences, and leaves the rest to the list.
+
+In a tab or a search result a title is the page's name in the menu, then mine: "Work · Gerard Rovira". The name
+of the page comes first, because a tab only has room for the start.
 
 ## A photo, not a logo
 
