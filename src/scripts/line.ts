@@ -103,27 +103,21 @@ function build() {
   const title = document.querySelector('h1')!;
   const name = under(title);
   const size = parseFloat(getComputedStyle(title).fontSize);
-  const y = name.y + size * (beside.matches ? -0.02 : 0.02);
-  // It rises to the name in a wave, because a straight way in looks like a border. In the narrow margin of a
-  // phone a wave would only be a kink.
+  // Flat, and on a whole pixel, so it stays as thin as the rest.
+  const y = Math.round(name.y + size * (beside.matches ? -0.02 : 0.02)) + 0.5;
   const edge = -origin().left;
-  const margin = name.left - edge;
-  const rise = margin < 48 ? 0 : Math.min(size * 0.9, margin * 0.26);
-  const underline =
-    `M${edge} ${y + rise}C${edge + margin * 0.45} ${y + rise * 1.2} ${name.left - margin * 0.4} ${y - 1} ${name.left} ${y}` +
-    `L${(name.left + name.right) / 2} ${y + 2}`;
 
   if (beside.matches) {
     const contact = under(document.querySelector('#contact h2')!);
     // Past something tall, the line runs down here, just outside the list.
     const side =
       document.querySelector('.list')!.getBoundingClientRect().right - origin().left + 52;
-    let pen = { x: name.right + 16, y: y - 1 };
+    let pen = { x: name.right + 16, y };
     drawings.map(ends).forEach(({ path, length, enter, leave }, i) => {
       const down = enter.y - pen.y;
       if (!i) {
         connect(
-          `${underline}L${pen.x} ${pen.y}C${pen.x + 150} ${pen.y - 8} ${enter.x} ${pen.y + 60} ${enter.x} ${enter.y}`,
+          `M${edge} ${y}H${pen.x}C${pen.x + 150} ${pen.y} ${enter.x} ${pen.y + 60} ${enter.x} ${enter.y}`,
         );
       } else if (down > 210) {
         const bend = Math.min(120, down * 0.3);
@@ -146,7 +140,7 @@ function build() {
     );
   } else {
     // With no room beside the list, it comes in from the right edge for each drawing, and goes out.
-    connect(`${underline}L${name.right} ${y - 1}`);
+    connect(`M${edge} ${y}H${name.right}`);
     const right = edge + document.documentElement.clientWidth;
     for (const { path, length, enter, leave, top, bottom, left, width } of drawings.map(ends)) {
       const from = total;
