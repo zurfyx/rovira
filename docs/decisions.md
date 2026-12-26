@@ -115,6 +115,11 @@ smaller number, but few of them have even 100 points.
 It opens on the whole globe, then goes from the next place back to the first. `places` and `events` are
 written oldest first, and turned around when shown.
 
+On a phone the globe used to stay at the top, on almost half of the screen, with the words in what was left. Now it
+has the whole screen in the gaps between places, and the words have it the rest of the time. Titles without their
+sentences, a place at a time to swipe, and places that open and close were tried. The first two lost what the page
+is for, and the last moved everything around, more so with every new entry.
+
 ## The map is drawn here, not by a map service
 
 It needs no key, sends nothing about the visitor to a map service, and downloads as a few kilobytes. The dots

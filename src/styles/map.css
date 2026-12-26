@@ -69,11 +69,29 @@
   color: var(--quiet);
   font-variant-numeric: tabular-nums;
 }
+/* The globe stays where it is, behind everything, and only lets go of its clicks where there are words. */
+.sky {
+  position: fixed;
+  inset: 0;
+}
+.map > *:not(.sky),
+.map-page > header,
+.map-page > footer {
+  position: relative;
+}
+/* The header comes before the globe, which would otherwise take its clicks. */
+.map-page > header {
+  z-index: 1;
+}
+.map .stops,
+.map .intro {
+  pointer-events: none;
+}
+.stop > div,
+.map .intro > * {
+  pointer-events: auto;
+}
 @media (min-width: 900px) {
-  .sky {
-    position: fixed;
-    inset: 0;
-  }
   .sky > div {
     position: absolute;
     inset: 0;
@@ -81,15 +99,6 @@
       linear-gradient(90deg, transparent 43%, #000 62%),
       linear-gradient(transparent 3.5rem, #000 9rem);
     mask-composite: intersect;
-  }
-  .map > *:not(.sky),
-  .map-page > header,
-  .map-page > footer {
-    position: relative;
-  }
-  /* The header comes before the globe, which would otherwise take its clicks. */
-  .map-page > header {
-    z-index: 1;
   }
   /* Keeps the last link off the dots. */
   .map-page .small {
@@ -108,14 +117,6 @@
   .map .intro .lead {
     max-width: 24rem;
   }
-  .map .stops,
-  .map .intro {
-    pointer-events: none;
-  }
-  .stop > div,
-  .map .intro > * {
-    pointer-events: auto;
-  }
   .stop {
     min-height: 100svh;
     display: flex;
@@ -126,37 +127,47 @@
     padding: 3rem 0;
   }
 }
+/* On a phone the words pass over the globe, and it travels in the gaps between places. */
 @media (max-width: 899.98px) {
   .sky {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    height: 44svh;
-    margin: 1.5rem -1.25rem 0;
-    background: linear-gradient(var(--paper) 88%, transparent);
     overflow: hidden;
+    /* As tall as the window gets, so it doesn't move when the browser's bars come and go. */
+    height: 100lvh;
   }
-  .sky > div {
-    position: absolute;
-    inset: 0;
-    mask: linear-gradient(#000 76%, transparent 94%);
+  .map .intro {
+    min-height: calc(88svh - 6.5rem);
+  }
+  .stop,
+  .map ~ *,
+  .map-page > footer {
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    background: var(--paper);
   }
   .stop {
-    min-height: 62svh;
-    padding: 1.5rem 0 2.5rem;
-    scroll-margin-top: 44svh;
+    border-block: 1px solid var(--line);
+    padding-block: 2rem 2.25rem;
+    pointer-events: auto;
+    /* A link to a place shows the whole gap, with the place on the globe, and its name under it. */
+    scroll-margin-top: 42svh;
+  }
+  .stop + .stop {
+    margin-top: 42svh;
   }
   .stop:last-child {
-    min-height: 0;
-    padding-bottom: 0;
+    border-bottom: 0;
   }
 }
 @media (scripting: none) {
   .sky {
     display: none;
   }
+  .map .intro,
   .stop {
     min-height: 0;
+  }
+  .stop + .stop {
+    margin-top: 0;
   }
 }
 .sky a.up {

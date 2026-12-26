@@ -246,22 +246,57 @@ test('in Safari, the side list has its colour from the start', async ({ playwrig
   await browser.close();
 });
 
+/** Chrome can drop a jump made while the last one is still scrolling, so this lets it finish. */
+const settled = (page: Page) =>
+  expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const before = scrollY;
+        await new Promise((r) => setTimeout(r, 120));
+        return scrollY - before;
+      }),
+    )
+    .toBe(0);
+
 test('the map travels to the place being read', async ({ page }) => {
   await page.goto('/map');
   const names = page.getByRole('navigation', { name: 'Places' });
   for (const place of ['brussels', 'new-york', 'london', 'amsterdam', 'lleida']) {
     await page.goto(`/map#${place}`);
     await expect(names.locator('[aria-current]')).toHaveAttribute('href', `#${place}`);
-    // Chrome can drop a jump made while the last one is still scrolling, so let it finish.
-    await expect
-      .poll(() =>
-        page.evaluate(async () => {
-          const before = scrollY;
-          await new Promise((r) => setTimeout(r, 120));
-          return scrollY - before;
-        }),
-      )
-      .toBe(0);
+    await settled(page);
+  }
+});
+
+test('on a phone, the words pass over the map, and it shows between places', async ({ page }) => {
+  for (const [width, height] of [
+    [390, 844],
+    [320, 568],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/map');
+    const names = page.getByRole('navigation', { name: 'Places' });
+    // The whole globe first, with every place on it and no words over it.
+    const lead = (await page.locator('.map .lead').boundingBox())!;
+    for (const name of await names.locator('a span').all()) {
+      await expect(name).toBeInViewport({ ratio: 1 });
+      expect((await name.boundingBox())!.y).toBeGreaterThan(lead.y + lead.height);
+    }
+    for (const place of ['new-york', 'london', 'amsterdam', 'lleida']) {
+      await page.goto(`/map#${place}`);
+      const here = names.locator('[aria-current]');
+      await expect(here).toHaveAttribute('href', `#${place}`);
+      const words = page.locator(`#${place}`);
+      await settled(page);
+      await expect(words.locator('h2')).toBeInViewport({ ratio: 1 });
+      // Its name on the globe is above its words, not behind them.
+      await expect
+        .poll(async () => {
+          const [dot, top] = [await here.locator('span').boundingBox(), await words.boundingBox()];
+          return dot!.y > 0 && dot!.y + dot!.height < top!.y;
+        })
+        .toBe(true);
+    }
   }
 });
 
