@@ -2,6 +2,7 @@
 // this file, so they can't disagree. Text may hold Markdown links and nothing else.
 
 import { checked, counts, reputation, top } from '../data/answers.ts';
+import type { DrawingName } from '../lib/drawings.ts';
 
 export const ORIGIN = 'https://rovira.sh';
 export const UPDATED = '2026-12-24';
@@ -431,7 +432,7 @@ export const answers = {
   row: 'Answers',
   count: (n: number) => `${n} answers`,
   short: `In the ${rank}, with ${points} and ${total} answers.`,
-  key: `Each dot is an answer. The green ones are linked here. Counted in ${new Date(`${checked}-15`).toLocaleString('en', { month: 'long', year: 'numeric' })}.`,
+  key: `Each dot is an answer. The blue ones are linked here. Counted in ${new Date(`${checked}-15`).toLocaleString('en', { month: 'long', year: 'numeric' })}.`,
   topics: [
     {
       id: 'lexical',
@@ -539,6 +540,8 @@ export type Event = Item & {
   links?: { name: string; url: string }[];
   /** Said after `text`, on its own line. */
   then?: string;
+  /** What the line on the home page draws beside it. */
+  drawing?: DrawingName;
 };
 
 /** The university's page about the graduation of 2017. */
@@ -557,6 +560,7 @@ export const events: Event[] = [
     short: 'Serbert Informàtica, in Lleida',
     text: 'Moved a desktop accounting app to the web, in Lleida.',
     href: '/work#serbert',
+    drawing: 'terminal',
   },
   {
     year: '2016',
@@ -573,6 +577,7 @@ export const events: Event[] = [
     short: 'Google Earth across several screens',
     text: 'Google Earth across several screens. I wrote its installer and redesigned its control page, a year before my Summer of Code.',
     href: 'https://github.com/LiquidGalaxyLAB/liquid-galaxy',
+    drawing: 'screens',
   },
   {
     year: '2017',
@@ -623,6 +628,7 @@ export const events: Event[] = [
     part: `[Google Summer of Code](${GSOC})`,
     text: 'The app I built to show what the beacons could do. You leave a travel story on one, and people who walk past can open it.',
     href: '/projects#memories',
+    drawing: 'pin',
   },
   {
     year: '2017',
@@ -634,6 +640,7 @@ export const events: Event[] = [
       { name: 'Master’s thesis', url: THESIS },
       { name: 'Book chapter', url: CHAPTER },
     ],
+    drawing: 'book',
   },
   {
     year: '2017',
@@ -664,6 +671,7 @@ export const events: Event[] = [
     short: 'Universitat de Lleida, top of the class',
     text: 'Universitat de Lleida, top of the class.',
     href: TOP_OF_CLASS,
+    drawing: 'cap',
   },
   {
     year: '2019',
@@ -671,6 +679,7 @@ export const events: Event[] = [
     title: 'Facebook in London',
     text: 'Joined the company, now Meta, to work on Workplace.',
     href: '/work#workplace',
+    drawing: 'wheel',
   },
   {
     year: '2021',
@@ -694,6 +703,7 @@ export const events: Event[] = [
     title: 'Meta in New York',
     short: 'Moved from London',
     text: 'Moved from the London office.',
+    drawing: 'bridge',
   },
   {
     year: '2023',
@@ -702,12 +712,14 @@ export const events: Event[] = [
     short: 'Video interview',
     text: 'A video interview for Meta Open Source.',
     href: videos[0].url,
+    drawing: 'video',
   },
   {
     year: '2024',
     place: 'new-york',
     title: 'A rework of tables in Lexical',
     text: 'With [mergeable cells](https://github.com/meta/lexical/pull/4046) and a new [grid selection](https://github.com/meta/lexical/releases/tag/v0.13.0).',
+    drawing: 'table',
   },
   {
     year: '2025',
@@ -715,6 +727,7 @@ export const events: Event[] = [
     title: 'Rich text in Meta AI',
     text: 'I led the workstream that enabled Canvas, its document editor.',
     href: '/work#meta-ai',
+    drawing: 'message',
   },
   {
     year: '2026',
@@ -746,6 +759,7 @@ export const events: Event[] = [
     title: 'minitart',
     text: 'GitHub Actions runners on your own Mac mini. Every job gets a fresh virtual machine.',
     href: '/projects#minitart',
+    drawing: 'computer',
   },
   {
     year: '2026',
@@ -753,6 +767,7 @@ export const events: Event[] = [
     title: '@lexical/y',
     text: 'The next generation of real-time collaboration in Lexical.',
     href: '/projects#lexical',
+    drawing: 'page',
   },
   {
     year: '2026',
@@ -760,6 +775,7 @@ export const events: Event[] = [
     title: 'Meta’s npm registry',
     text: 'Creator and lead of what is now the company-wide package registry.',
     href: '/work#packages',
+    drawing: 'box',
   },
   {
     year: 'Next',
@@ -769,6 +785,7 @@ export const events: Event[] = [
     then: 'Saturday 30 January 2027, 15:40.',
     href: '/fosdem',
     travels: true,
+    drawing: 'microphone',
   },
 ];
 

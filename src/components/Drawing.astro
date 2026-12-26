@@ -1,0 +1,13 @@
+---
+// A small drawing beside an event on the home page. It decorates, so nothing reads it aloud.
+// src/styles/line.css says where each one goes, and src/scripts/line.ts joins them into one line.
+import { drawing, type DrawingName } from '../lib/drawings.ts';
+
+type Props = { name: DrawingName };
+const { name } = Astro.props;
+const { width, d } = drawing(name);
+---
+
+<svg class="drawing" data-draws={name} viewBox={`0 0 ${width} 100`} aria-hidden="true">
+  <path d={d}></path>
+</svg>
