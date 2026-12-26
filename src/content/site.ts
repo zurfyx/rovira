@@ -799,6 +799,9 @@ export const years = [...new Set(newest.map((e) => e.year))].map((year) => ({
   events: newest.filter((e) => e.year === year),
 }));
 
+/** The title of a page, in a tab or a search result: what it is, then whose. */
+const titled = (name: string) => `${name} · ${person.name}`;
+
 export const pages = {
   home: {
     path: '/',
@@ -809,15 +812,15 @@ export const pages = {
   work: {
     path: '/work',
     name: 'Work',
-    title: 'Where Gerard Rovira has worked',
-    heading: 'Employment',
+    title: titled('Work'),
+    heading: 'Work',
     description:
       'Gerard Rovira’s jobs: Meta since 2019, on JavaScript package management, Lexical, Meta AI and Workplace, and InVID and others before.',
   },
   projects: {
     path: '/projects',
     name: 'Projects',
-    title: 'Projects by Gerard Rovira',
+    title: titled('Projects'),
     heading: 'Open source',
     description:
       'Open source by Gerard Rovira: Lexical, minitart, jot, agentbox, stripdown and eddystone-web-bluetooth, with links to each site and its source.',
@@ -825,7 +828,7 @@ export const pages = {
   writing: {
     path: '/writing',
     name: 'Writing',
-    title: 'Writing by Gerard Rovira',
+    title: titled('Writing'),
     heading: 'Writing',
     description:
       'What Gerard Rovira has written: a master’s thesis on identity in Ethereum, articles, answers on Stack Overflow, and part of a Springer book on video.',
@@ -833,7 +836,7 @@ export const pages = {
   'stack-overflow': {
     path: '/stack-overflow',
     name: 'Stack Overflow',
-    title: 'Stack Overflow answers by Gerard Rovira',
+    title: titled('Stack Overflow'),
     heading: 'Stack Overflow answers',
     description:
       'Stack Overflow answers by Gerard Rovira, by topic: Lexical, React, Angular, Node.js, Docker and CI, and the browser, with the ones worth reading.',
@@ -841,7 +844,7 @@ export const pages = {
   talks: {
     path: '/talks',
     name: 'Talks',
-    title: 'Talks by Gerard Rovira',
+    title: titled('Talks'),
     heading: 'Talks',
     columns: ['Talk', 'Date', 'Where'],
     next: 'Next',
@@ -851,7 +854,7 @@ export const pages = {
   map: {
     path: '/map',
     name: 'Map',
-    title: 'Where it happened, a map by Gerard Rovira',
+    title: titled('Map'),
     heading: 'From Lleida to New York',
     lead: 'Everything on this site, by where it happened. Scroll to travel.',
     places: 'Places',
@@ -861,7 +864,7 @@ export const pages = {
   fosdem: {
     path: '/fosdem',
     name: 'FOSDEM 2027',
-    title: `${talk.title}, FOSDEM 2027`,
+    title: `${talk.title} · FOSDEM 2027`,
     heading: talk.title,
     description: talk.description,
   },
@@ -870,7 +873,7 @@ export type PageId = keyof typeof pages;
 
 /** What a missing page says. */
 export const notFound = {
-  title: `Not found, ${person.name}`,
+  title: titled('Not found'),
   heading: 'This page isn’t on the map',
   lead: '[Start from the beginning](/), or [see where everything is](/map).',
 };
