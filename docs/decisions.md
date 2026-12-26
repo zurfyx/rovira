@@ -81,6 +81,10 @@ where that goes depends on how the words wrap. The other pages don't repeat it.
 It used to start under the name, which left the margins of a wide window empty. Now it comes in from the left
 edge, flat. A wave and a loop were tried, and both took attention from the name.
 
+On a phone every drawing had a place of its own under its event, and the page was almost half as long again. Now
+there is one for each year, small, in the empty space beside the year, and the line runs down the edge of the screen.
+A drawing never makes a phone scroll further.
+
 ## Talks start with a picture
 
 The Talks page was a table of words, for the one thing here that people watch. The stills are kept in the

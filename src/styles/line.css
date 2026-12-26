@@ -107,22 +107,20 @@
   --top: 0.2;
 }
 
-/* Beside the list where there is room, and the side list moves over for them. */
-@media (min-width: 1080px) {
+/* Beside the words where there is room. */
+@media (min-width: 900px) {
   .drawn {
     position: relative;
   }
   .drawing {
     position: absolute;
     z-index: -1;
-    right: calc(var(--right) * 1rem);
+    /* On a tablet they stay inside the list. */
+    right: calc((var(--right) + 6.8) * 1rem);
     top: calc(var(--top) * 1rem);
   }
   .drawn:not(.line) > :is(h3, p) {
     max-width: 26rem;
-  }
-  .toc {
-    translate: 3.5rem 0;
   }
   /* A row with few words is still as tall as what is drawn beside it. */
   .row:has([data-draws='message'], [data-draws='table'], [data-draws='video']) {
@@ -138,16 +136,28 @@
     min-height: 9rem;
   }
 }
-/* Under its event where there isn't. */
-@media (max-width: 1079px) {
+/* On a wide window they reach past the list, and the side list moves over for them. */
+@media (min-width: 1080px) {
   .drawing {
-    margin: 1.1rem 12vw 1.3rem auto;
+    right: calc(var(--right) * 1rem);
   }
-  .line.drawn {
-    display: block;
+  .toc {
+    translate: 3.5rem 0;
   }
-  .line.drawn > :is(h3, p) {
-    display: inline-block;
-    margin-right: 0.75rem;
+}
+/* On a phone, one for each year, small, in the empty space beside the year, so they add no height. */
+@media (max-width: 899px) {
+  .list > .row {
+    position: relative;
+    grid-template-columns: 1fr;
+  }
+  .drawing {
+    --high: 2.5;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+  }
+  .drawn ~ .drawn .drawing {
+    display: none;
   }
 }

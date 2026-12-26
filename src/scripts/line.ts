@@ -11,7 +11,7 @@ const WET = [1500, 1200, 950, 720, 500, 300];
 
 const page = document.querySelector<HTMLElement>('.page')!;
 const drawings = [...document.querySelectorAll<SVGSVGElement>('.drawing')];
-const beside = matchMedia('(min-width: 1080px)');
+const beside = matchMedia('(min-width: 900px)');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const line = document.createElementNS(NS, 'svg');
 line.setAttribute('class', 'line-between');
@@ -106,18 +106,25 @@ function build() {
   // Flat, and on a whole pixel, so it stays as thin as the rest.
   const y = Math.round(name.y + size * (beside.matches ? -0.02 : 0.02)) + 0.5;
   const edge = -origin().left;
+  const right = edge + document.documentElement.clientWidth;
+  // A phone only shows one for each year.
+  const seen = drawings.filter((d) => d.getClientRects().length);
+
+  const contact = under(document.querySelector('#contact h2')!);
+  const end = contact.y + 2;
 
   if (beside.matches) {
-    const contact = under(document.querySelector('#contact h2')!);
     // Past something tall, the line runs down here, just outside the list.
-    const side =
-      document.querySelector('.list')!.getBoundingClientRect().right - origin().left + 52;
-    let pen = { x: name.right + 16, y };
-    drawings.map(ends).forEach(({ path, length, enter, leave }, i) => {
+    const side = Math.min(
+      document.querySelector('.list')!.getBoundingClientRect().right - origin().left + 52,
+      right - 10,
+    );
+    let pen = { x: Math.min(name.right + 16, right - 40), y };
+    seen.map(ends).forEach(({ path, length, enter, leave }, i) => {
       const down = enter.y - pen.y;
       if (!i) {
         connect(
-          `M${edge} ${y}H${pen.x}C${pen.x + 150} ${pen.y} ${enter.x} ${pen.y + 60} ${enter.x} ${enter.y}`,
+          `M${edge} ${y}H${pen.x}C${Math.min(pen.x + 150, right + 20)} ${pen.y} ${enter.x} ${pen.y + 60} ${enter.x} ${enter.y}`,
         );
       } else if (down > 210) {
         const bend = Math.min(120, down * 0.3);
@@ -134,25 +141,22 @@ function build() {
       add(path, length);
       pen = leave;
     });
-    const end = contact.y + 2;
     connect(
       `M${pen.x} ${pen.y}C${pen.x} ${pen.y + (end - pen.y) * 0.75} ${contact.right + 190} ${end} ${contact.right} ${end}L${contact.left + 1} ${end}`,
     );
   } else {
-    // With no room beside the list, it comes in from the right edge for each drawing, and goes out.
-    connect(`M${edge} ${y}H${name.right}`);
-    const right = edge + document.documentElement.clientWidth;
-    for (const { path, length, enter, leave, top, bottom, left, width } of drawings.map(ends)) {
-      const from = total;
+    // Down the edge of the screen, going in for each drawing.
+    const gutter = right - 10;
+    let way = `M${edge} ${y}H${gutter - 14}Q${gutter} ${y} ${gutter} ${y + 14}`;
+    for (const { path, length, enter, leave, top, bottom } of seen.map(ends)) {
       connect(
-        `M${right} ${top - 14}C${left + width * 0.8} ${top - 16} ${enter.x} ${top - 18} ${enter.x} ${enter.y}`,
+        `${way}V${top - 22}C${gutter} ${top - 4} ${enter.x} ${top - 16} ${enter.x} ${enter.y}`,
       );
+      whole.push({ from: total, to: total + length });
       add(path, length);
-      connect(
-        `M${leave.x} ${leave.y}C${leave.x} ${bottom + 16} ${left + width * 0.9} ${bottom + 14} ${right} ${bottom + 12}`,
-      );
-      whole.push({ from, to: total });
+      way = `M${leave.x} ${leave.y}C${leave.x} ${bottom + 12} ${gutter} ${bottom - 4} ${gutter} ${bottom + 20}`;
     }
+    connect(`${way}V${end - 14}Q${gutter} ${end} ${gutter - 14} ${end}H${contact.left}`);
   }
   drawn = still.matches ? total : Math.min(drawn, total);
   paint();

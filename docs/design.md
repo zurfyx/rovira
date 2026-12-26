@@ -70,6 +70,7 @@ The home page lists everything, newest first. How much room an event gets is its
 | **Line**      | Title and a few words, on one line | Everything else, and every job that isn't a highlight           | `short`                       |
 
 - To add an event, start with a line. Move it up only if it beats something already there.
+- On a phone, a year shows only the first of its drawings.
 - An event doesn't need a drawing. To add one, draw it as a single stroke in `src/lib/drawings.ts`, say where it
   goes in `src/styles/line.css`, and name it in the event's `drawing`. Don't draw anyone's logo.
 - If everything stands out, nothing does. When a year has four highlights, turn one into a line. A test counts them.
