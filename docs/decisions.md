@@ -69,6 +69,18 @@ Inter, Funnel Sans, Geist and Schibsted Grotesk were tried there too.
 Words that travel between pages change font on the way, so they do it while they are small. Both fonts are
 under the Open Font License, in `src/assets/OFL.txt`.
 
+## One line draws the home page
+
+With only words the home page was easy to read and hard to remember. Patterns behind the list, blocks of
+colour, photos and rendered objects were tried. They either said nothing or took over. One line that draws
+things from the timeline keeps the page white, and gives a reason to scroll.
+
+The drawings are in the page itself, so they are there without scripts. The script adds what joins them, because
+where that goes depends on how the words wrap. The other pages don't repeat it.
+
+It used to start under the name, which left the margins of a wide window empty. Now it comes in from the left
+edge, flat. A wave and a loop were tried, and both took attention from the name.
+
 ## Links have to earn their place
 
 The contact line has the places I use, and an email address for anyone without an account. npm is not in

@@ -48,7 +48,7 @@
   stroke-linecap: round;
 }
 .crowd .picked {
-  stroke: var(--next);
+  stroke: var(--mark);
 }
 @container (min-width: 34rem) {
   .answers section {

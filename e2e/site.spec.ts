@@ -97,6 +97,96 @@ test('without scripts, everything is still there to read', async ({ browser }) =
   );
 });
 
+test('without scripts, the home page still has its drawings', async ({ browser }) => {
+  const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await page.goto('/');
+  for (const path of await page.locator('.drawing path').all())
+    await expect(path).toHaveCSS('visibility', 'visible');
+});
+
+/** The parts of the home page's line that are not drawn in full. */
+const unfinished = (page: Page) =>
+  page
+    .locator('.line-between path:not(.wet), .drawing path:not(.wet)')
+    .evaluateAll(
+      (all) =>
+        (all as SVGPathElement[]).filter(
+          (p) => p.style.visibility !== 'visible' || p.style.strokeDasharray !== 'none',
+        ).length,
+    );
+
+test('the line follows the scroll, and never stops inside a drawing', async ({ page }) => {
+  await page.goto('/');
+  const half = () =>
+    page
+      .locator('.drawing path:not(.wet)')
+      .evaluateAll(
+        (all) =>
+          (all as SVGPathElement[]).filter(
+            (p) => p.style.visibility === 'visible' && p.style.strokeDasharray !== 'none',
+          ).length,
+      );
+  const started = await unfinished(page);
+  expect(started).toBeGreaterThan(0);
+  for (const part of [0.25, 0.5, 0.75]) {
+    await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), part * 3000);
+    await page.waitForTimeout(300);
+    await expect.poll(half).toBe(0);
+  }
+  await page.evaluate(() => scrollTo({ top: 1e6, behavior: 'instant' }));
+  await expect.poll(() => unfinished(page), { timeout: 15_000 }).toBe(0);
+});
+
+test('for people who ask for less motion, the line is already drawn', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect.poll(() => unfinished(page)).toBe(0);
+});
+
+test('the line comes in from the left edge of the window', async ({ page }) => {
+  await page.goto('/');
+  const start = () =>
+    page
+      .locator('.line-between path')
+      .first()
+      .evaluate((path: SVGPathElement) => {
+        const { x, y } = path.getPointAtLength(0).matrixTransform(path.getScreenCTM()!);
+        return { x: Math.round(x), below: y > document.querySelector('h1')!.offsetTop };
+      });
+  await expect.poll(start).toEqual({ x: 0, below: true });
+  // It still does when the window changes, because the margin does too.
+  await page.setViewportSize({ width: 1728, height: 900 });
+  await expect.poll(start).toEqual({ x: 0, below: true });
+});
+
+test('no drawing lies over words', async ({ page }) => {
+  for (const width of [320, 390, 768, 1080, 1280, 1728]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const over = await page.evaluate(() => {
+      const words = [...document.querySelectorAll('main :is(h2, h3, p), .toc a')].map((e) => {
+        const range = document.createRange();
+        range.selectNodeContents(e);
+        return { text: e.textContent, boxes: [...range.getClientRects()] };
+      });
+      return [...document.querySelectorAll('.drawing')].flatMap((drawing) => {
+        const a = drawing.getBoundingClientRect();
+        return words
+          .filter(({ boxes }) =>
+            boxes.some(
+              (b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom,
+            ),
+          )
+          .map(({ text }) => `${(drawing as SVGElement).dataset.draws} over “${text}”`);
+      });
+    });
+    expect(over, `${width} wide`).toEqual([]);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(wide, `${width} wide: scrolls sideways`).toBeLessThanOrEqual(0);
+  }
+});
+
 test('the side list jumps to the contact links', async ({ page, isMobile }) => {
   test.skip(isMobile || page.viewportSize()!.width < 1080, 'only shown where there is room');
   await page.goto('/');

@@ -11,12 +11,16 @@ says what.
   capitals above headings.
 - **Contact stands apart.** Every page ends with it, below the list and never as a row of it: no
   hairlines, room above, one sentence. The full name is in small print under it.
-- **One accent, green, for what is next or where you are.** Everything else is ink on paper. Colours
+- **One accent, light blue, for what is next or where you are.** Everything else is ink on paper. Words
+  use `--next`, which is darker because light blue can't be read on paper. Drawings use `--mark`. Colours
   are the tokens at the top of `src/styles/global.css`, and the dark ones are chosen, not inverted. A test
   stops any other colour.
 - **Motion answers the reader.** The globe moves with the scroll. A title you click travels to its
   place on the next page, wherever it leads, and the menu only fades. Nothing moves by itself, and all
   of it stops for people who ask for less motion.
+- **One line on the home page.** It comes in from the left edge of the window, runs under the name, draws
+  a thing for some of the events, and ends under Contact. It is one pixel wide and follows the scroll. Behind
+  the pen the ink is wet, which is the accent, and dries to black. It belongs to the home page: other pages have their own pictures.
 - **Pictures show the product.** Real screenshots, light and dark.
 - **Every project gets the same entry.** What has no good screenshot gets a drawing of what it does, in
   the map's dots and rings. Projects are never nested in one another.
@@ -42,6 +46,7 @@ holds words of its own, and `pnpm test` stops one that uses a part missing from 
 | A row of a ruled list, with its margin     | `Row`     |
 | A title with what it is about, in any list | `Item`    |
 | What a project looks like                  | `Figure`  |
+| A small drawing beside an event            | `Drawing` |
 | Smaller projects, two to a row             | `Parts`   |
 | My face, in the header                     | `Face`    |
 | A number of things, as a dot for each      | `Crowd`   |
@@ -62,6 +67,8 @@ The home page lists everything, newest first. How much room an event gets is its
 | **Line**      | Title and a few words, on one line | Everything else, and every job that isn't a highlight           | `short`                       |
 
 - To add an event, start with a line. Move it up only if it beats something already there.
+- An event doesn't need a drawing. To add one, draw it as a single stroke in `src/lib/drawings.ts`, say where it
+  goes in `src/styles/line.css`, and name it in the event's `drawing`. Don't draw anyone's logo.
 - If everything stands out, nothing does. When a year has four highlights, turn one into a line. A test counts them.
 - Name the thing first, then what I did to it and where it ended up. Name what a team does, not the team:
   outsiders don't know team names.
