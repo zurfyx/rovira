@@ -7,12 +7,12 @@
 }
 .figure .ring {
   fill: none;
-  stroke: var(--next);
+  stroke: var(--mark);
   stroke-width: 1.25;
   opacity: 0.4;
 }
 .figure .here {
-  fill: var(--next);
+  fill: var(--mark);
 }
 .screens .land {
   fill: none;
@@ -92,7 +92,7 @@
   font-size: 0.875rem;
 }
 .beacon li.short {
-  border-color: var(--next);
+  border-color: var(--mark);
 }
 .beacon li.short span {
   color: var(--next);
