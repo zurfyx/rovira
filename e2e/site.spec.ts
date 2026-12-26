@@ -158,6 +158,24 @@ test('the map travels to the place being read', async ({ page }) => {
   }
 });
 
+test('every talk starts with a picture that opens what its title opens', async ({ page }) => {
+  await page.goto('/talks');
+  const rows = page.locator('tbody tr');
+  for (const row of await rows.all()) {
+    const [picture, title] = [row.locator('.still'), row.locator('p a')];
+    await expect(picture).toBeVisible();
+    expect(await picture.getAttribute('href')).toBe(await title.getAttribute('href'));
+    for (const image of await picture.locator('img').all())
+      await expect
+        .poll(() => image.evaluate((i: HTMLImageElement) => i.naturalWidth))
+        .toBeGreaterThan(0);
+    const [a, b] = [(await picture.boundingBox())!, (await title.boundingBox())!];
+    const apart = a.x + a.width <= b.x || a.y + a.height <= b.y;
+    expect(apart, 'the picture lies over the title').toBe(true);
+  }
+  await expect(rows.first().locator('.still')).toHaveText(/30 Jan\s*15:40/);
+});
+
 test('the figure answers a tap and a typed word', async ({ page }) => {
   await page.goto('/fosdem');
   await page.getByLabel('Someone else types').fill('big');

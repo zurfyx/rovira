@@ -43,6 +43,8 @@ export const talk = {
   event: 'FOSDEM 2027',
   city: 'Brussels',
   date: '30 Jan 2027',
+  /** The date on the Talks page, in the frame where its recording will go. */
+  day: '30 Jan',
   when: 'Saturday 30 January 2027, 15:40 to 15:55, room UB4.136',
   start: '2027-01-30T15:40:00+01:00',
   end: '2027-01-30T15:55:00+01:00',

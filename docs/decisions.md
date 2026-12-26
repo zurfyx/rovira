@@ -69,6 +69,13 @@ Inter, Funnel Sans, Geist and Schibsted Grotesk were tried there too.
 Words that travel between pages change font on the way, so they do it while they are small. Both fonts are
 under the Open Font License, in `src/assets/OFL.txt`.
 
+## Talks start with a picture
+
+The Talks page was a table of words, for the one thing here that people watch. The stills are kept in the
+repository, because the content security policy allows no images from YouTube, and a visit to this page is
+nobody else's business. They go to YouTube when clicked. Tinting them to match the page was tried, and
+looked worse than leaving them alone.
+
 ## Links have to earn their place
 
 The contact line has the places I use, and an email address for anyone without an account. npm is not in

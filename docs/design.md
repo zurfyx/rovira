@@ -18,6 +18,8 @@ says what.
   place on the next page, wherever it leads, and the menu only fades. Nothing moves by itself, and all
   of it stops for people who ask for less motion.
 - **Pictures show the product.** Real screenshots, light and dark.
+- **Every talk starts with a still from its recording**, in its own colours. One that is still to come has an
+  empty frame with its date, which the still replaces: `src/assets/talks/`, 16:9, named after the video.
 - **Every project gets the same entry.** What has no good screenshot gets a drawing of what it does, in
   the map's dots and rings. Projects are never nested in one another.
 - **Lines stay under about 70 characters.**
@@ -44,6 +46,7 @@ holds words of its own, and `pnpm test` stops one that uses a part missing from 
 | What a project looks like                  | `Figure`  |
 | Smaller projects, two to a row             | `Parts`   |
 | My face, in the header                     | `Face`    |
+| What starts a row of the Talks page        | `Still`   |
 | A number of things, as a dot for each      | `Crowd`   |
 | The talk's demo of two edits at once       | `Merge`   |
 | Nothing, but counts visits to every page   | `Visits`  |
