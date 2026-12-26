@@ -265,6 +265,22 @@ test('the map travels to the place being read', async ({ page }) => {
   }
 });
 
+test('on a phone, the map leaves most of the screen to the words', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/map');
+  const names = page.getByRole('navigation', { name: 'Places' });
+  const covers = () => names.evaluate((e) => e.getBoundingClientRect().bottom / innerHeight);
+  // The whole globe first, with every place on it.
+  for (const name of await names.getByRole('link').all())
+    await expect(name).toBeInViewport({ ratio: 1 });
+  await page.goto('/map#new-york');
+  await expect.poll(covers).toBeLessThan(0.34);
+  await expect(page.locator('#new-york h2')).toBeInViewport({ ratio: 1 });
+  expect(
+    await page.locator('#new-york').evaluate((e) => e.getBoundingClientRect().height / innerHeight),
+  ).toBeLessThan(0.7);
+});
+
 test('every talk starts with a picture that opens what its title opens', async ({ page }) => {
   await page.goto('/talks');
   const rows = page.locator('tbody tr');

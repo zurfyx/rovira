@@ -63,7 +63,7 @@
   grid-template-columns: 3.25rem 1fr;
 }
 .stop li + li {
-  margin-top: 0.75rem;
+  margin-top: 0.375rem;
 }
 .stop li > span {
   color: var(--quiet);
@@ -129,7 +129,8 @@
 @media (max-width: 899.98px) {
   .sky {
     position: sticky;
-    top: 0;
+    /* It opens tall enough for the whole globe. Then a third of the screen stays, and the rest is for words. */
+    top: -14svh;
     z-index: 1;
     height: 44svh;
     margin: 1.5rem -1.25rem 0;
@@ -142,12 +143,10 @@
     mask: linear-gradient(#000 76%, transparent 94%);
   }
   .stop {
-    min-height: 62svh;
     padding: 1.5rem 0 2.5rem;
-    scroll-margin-top: 44svh;
+    scroll-margin-top: 30svh;
   }
   .stop:last-child {
-    min-height: 0;
     padding-bottom: 0;
   }
 }
