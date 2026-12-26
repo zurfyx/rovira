@@ -115,6 +115,10 @@ smaller number, but few of them have even 100 points.
 It opens on the whole globe, then goes from the next place back to the first. `places` and `events` are
 written oldest first, and turned around when shown.
 
+It only has titles. With a sentence under each it was the home page again, and a long list left the globe standing
+still. Now a place fits beside its map. On a phone the globe opens whole and then keeps a third of the screen: at
+almost half, there was little left to read in. The Markdown version keeps the sentences.
+
 ## The map is drawn here, not by a map service
 
 It needs no key, sends nothing about the visitor to a map service, and downloads as a few kilobytes. The dots

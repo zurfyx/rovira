@@ -12,6 +12,9 @@ const [dots, lines] = sky.querySelectorAll('canvas');
 const ctx = lines.getContext('2d')!;
 const gl = dots.getContext('webgl', { antialias: false });
 const names = [...sky.querySelectorAll('a')];
+/** How far down a phone's screen the reading is, and how much of it the map covers. src/styles/map.css agrees. */
+const READ = 0.65;
+const COVER = 0.3;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const stops = [...document.querySelectorAll<HTMLElement>('.stop')].map((el) => ({
   el,
@@ -191,22 +194,22 @@ function measure() {
   colors = { ink: color('ink'), mark: color('mark'), paper: color('paper') };
   painter?.resize(pixels, color('dot'));
   // A place is "here" from where its link lands you until the end of its list, however long that is.
-  const reach = innerHeight * (narrow ? 0.28 : 0.5);
+  const reach = innerHeight * (narrow ? READ - COVER : 0.5);
   const stays = stops.map(({ el }) => {
     const box = el.getBoundingClientRect();
     const top = box.top + scrollY;
     const start = top + min(reach, box.height / 2);
-    return { start, end: max(start, top + box.height - reach) };
+    return { start, end: max(start, top + reach, top + box.height - reach) };
   });
   const first = narrow
-    ? min(stays[0].start - innerHeight * 0.5, innerHeight * 0.72)
+    ? min(stays[0].start - innerHeight * 0.15, innerHeight * READ)
     : innerHeight / 2;
   marks = [{ start: first, end: first }, ...stays];
 }
 
 /** How far along the trip the scroll is: 0 is the whole globe, 1 the first place. */
 function progress() {
-  const y = scrollY + innerHeight * (narrow ? 0.72 : 0.5);
+  const y = scrollY + innerHeight * (narrow ? READ : 0.5);
   const i = marks.findLastIndex((m) => y >= m.start);
   if (i < 0) return 0;
   if (i === marks.length - 1 || y <= marks[i].end) return i;
@@ -229,7 +232,8 @@ function draw(now: number) {
   const back = i ? sin(t * Math.PI) * min(0.42, angle(from.aim, to.aim) * 0.5) : 0;
   const radius = R * exp(log(from.zoom) * (1 - t) + log(to.zoom) * t) * (1 - back);
   const cx = narrow ? W / 2 : W * 0.69;
-  const cy = H / 2;
+  // On a phone the top of it has scrolled away, so the middle is that of what is left.
+  const cy = (H + max(0, -sky.getBoundingClientRect().top)) / 2;
   const flat = hypot(x, y);
   const [cl, sl, cp, sp] = [x / flat, y / flat, flat, z];
   painter?.paint([cl, sl, cp, sp], cx, cy, radius);
@@ -290,7 +294,7 @@ function draw(now: number) {
     const p = project(point);
     const here = s === round(now) - 1;
     const left = narrow ? 0 : W * 0.4;
-    const top = narrow ? 8 : 90;
+    const top = narrow ? cy * 2 - H + 8 : 90;
     names[s].hidden = !(p.depth > 0.12 && p.x > left && p.x < W - 8 && p.y > top && p.y < H - 8);
     names[s].style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
     if (here) names[s].setAttribute('aria-current', 'true');
