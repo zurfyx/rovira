@@ -104,14 +104,16 @@ test('without scripts, the home page still has its drawings', async ({ browser }
     await expect(path).toHaveCSS('visibility', 'visible');
 });
 
-/** The parts of the home page's line that are not drawn in full. */
+/** The parts of the home page's line that are not drawn in full. A phone hides some of the drawings. */
 const unfinished = (page: Page) =>
   page
     .locator('.line-between path:not(.wet), .drawing path:not(.wet)')
     .evaluateAll(
       (all) =>
         (all as SVGPathElement[]).filter(
-          (p) => p.style.visibility !== 'visible' || p.style.strokeDasharray !== 'none',
+          (p) =>
+            p.getClientRects().length &&
+            (p.style.visibility !== 'visible' || p.style.strokeDasharray !== 'none'),
         ).length,
     );
 
@@ -159,8 +161,23 @@ test('the line comes in from the left edge of the window', async ({ page }) => {
   await expect.poll(start).toEqual({ x: 0, below: true });
 });
 
+test('on a phone, the drawings add no height', async ({ page }) => {
+  for (const width of [320, 390, 768, 899]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const [before, after] = await page.evaluate(() => {
+      const height = () => document.querySelector<HTMLElement>('.list')!.offsetHeight;
+      const drawn = height();
+      document.querySelectorAll('.drawing').forEach((e) => e.remove());
+      return [drawn, height()];
+    });
+    expect(before, `${width} wide`).toBe(after);
+  }
+});
+
 test('no drawing lies over words', async ({ page }) => {
-  for (const width of [320, 390, 768, 1080, 1280, 1728]) {
+  for (const width of [320, 390, 768, 899, 900, 1024, 1080, 1280, 1728]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
