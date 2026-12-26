@@ -265,20 +265,35 @@ test('the map travels to the place being read', async ({ page }) => {
   }
 });
 
-test('on a phone, the map leaves most of the screen to the words', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/map');
-  const names = page.getByRole('navigation', { name: 'Places' });
-  const covers = () => names.evaluate((e) => e.getBoundingClientRect().bottom / innerHeight);
-  // The whole globe first, with every place on it.
-  for (const name of await names.getByRole('link').all())
-    await expect(name).toBeInViewport({ ratio: 1 });
-  await page.goto('/map#new-york');
-  await expect.poll(covers).toBeLessThan(0.34);
-  await expect(page.locator('#new-york h2')).toBeInViewport({ ratio: 1 });
-  expect(
-    await page.locator('#new-york').evaluate((e) => e.getBoundingClientRect().height / innerHeight),
-  ).toBeLessThan(0.7);
+test('on a phone, the words pass over the map, and it shows between places', async ({ page }) => {
+  for (const [width, height] of [
+    [390, 844],
+    [320, 568],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/map');
+    const names = page.getByRole('navigation', { name: 'Places' });
+    // The whole globe first, with every place on it and no words over it.
+    const lead = (await page.locator('.map .lead').boundingBox())!;
+    for (const name of await names.locator('a span').all()) {
+      await expect(name).toBeInViewport({ ratio: 1 });
+      expect((await name.boundingBox())!.y).toBeGreaterThan(lead.y + lead.height);
+    }
+    for (const place of ['new-york', 'london', 'amsterdam', 'lleida']) {
+      await page.goto(`/map#${place}`);
+      const here = names.locator('[aria-current]');
+      await expect(here).toHaveAttribute('href', `#${place}`);
+      const words = page.locator(`#${place}`);
+      await expect(words.locator('h2')).toBeInViewport({ ratio: 1 });
+      // Its name on the globe is above its words, not behind them.
+      await expect
+        .poll(async () => {
+          const [dot, top] = [await here.locator('span').boundingBox(), await words.boundingBox()];
+          return dot!.y > 0 && dot!.y + dot!.height < top!.y;
+        })
+        .toBe(true);
+    }
+  }
 });
 
 test('every talk starts with a picture that opens what its title opens', async ({ page }) => {

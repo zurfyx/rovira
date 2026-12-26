@@ -115,9 +115,10 @@ smaller number, but few of them have even 100 points.
 It opens on the whole globe, then goes from the next place back to the first. `places` and `events` are
 written oldest first, and turned around when shown.
 
-It only has titles. With a sentence under each it was the home page again, and a long list left the globe standing
-still. Now a place fits beside its map. On a phone the globe opens whole and then keeps a third of the screen: at
-almost half, there was little left to read in. The Markdown version keeps the sentences.
+On a phone the globe used to stay at the top, on almost half of the screen, with the words in what was left. Now it
+has the whole screen in the gaps between places, and the words have it the rest of the time. Titles without their
+sentences, a place at a time to swipe, and places that open and close were tried. The first two lost what the page
+is for, and the last moved everything around, more so with every new entry.
 
 ## The map is drawn here, not by a map service
 

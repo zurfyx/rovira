@@ -12,9 +12,6 @@ const [dots, lines] = sky.querySelectorAll('canvas');
 const ctx = lines.getContext('2d')!;
 const gl = dots.getContext('webgl', { antialias: false });
 const names = [...sky.querySelectorAll('a')];
-/** How far down a phone's screen the reading is, and how much of it the map covers. src/styles/map.css agrees. */
-const READ = 0.65;
-const COVER = 0.3;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const stops = [...document.querySelectorAll<HTMLElement>('.stop')].map((el) => ({
   el,
@@ -174,16 +171,21 @@ let W = 0;
 let H = 0;
 let R = 0;
 let narrow = false;
+/** What is drawn, so nothing is drawn again while the globe rests. */
+let shown = -1;
+/** Where the words of the opening end, which the whole globe stays under on a phone. */
+let below = 0;
 let colors = { ink: '', mark: '', paper: '' };
 /** Where on the page each camera is reached. */
 let marks: { start: number; end: number }[] = [];
 
 function measure() {
   const pixels = min(devicePixelRatio || 1, 2);
+  shown = -1;
   W = lines.clientWidth;
   H = lines.clientHeight;
   narrow = innerWidth < 900;
-  R = narrow ? min(W * 0.47, H * 0.46) : min(H * 0.47, W * 0.31);
+  R = narrow ? min(W * 0.46, H * 0.25) : min(H * 0.47, W * 0.31);
   for (const c of [dots, lines]) {
     c.width = W * pixels;
     c.height = H * pixels;
@@ -193,23 +195,28 @@ function measure() {
   const color = (name: string) => style.getPropertyValue(`--${name}`).trim();
   colors = { ink: color('ink'), mark: color('mark'), paper: color('paper') };
   painter?.resize(pixels, color('dot'));
+  const tops = stops.map(({ el }) => el.getBoundingClientRect().top + scrollY);
+  if (narrow) {
+    // It leaves when the next place comes in at the bottom, and is there before that has crossed half the window.
+    below = document.querySelector('.intro .lead')!.getBoundingClientRect().bottom + scrollY;
+    marks = [-1, ...tops.keys()].map((i) => ({
+      start: i < 0 ? 0 : tops[i] + innerHeight * 0.44,
+      end: i < tops.length - 1 ? max(tops[i + 1], innerHeight) : Infinity,
+    }));
+    return;
+  }
   // A place is "here" from where its link lands you until the end of its list, however long that is.
-  const reach = innerHeight * (narrow ? READ - COVER : 0.5);
-  const stays = stops.map(({ el }) => {
-    const box = el.getBoundingClientRect();
-    const top = box.top + scrollY;
-    const start = top + min(reach, box.height / 2);
-    return { start, end: max(start, top + reach, top + box.height - reach) };
+  const reach = innerHeight / 2;
+  const stays = stops.map(({ el }, i) => {
+    const start = tops[i] + min(reach, el.offsetHeight / 2);
+    return { start, end: max(start, tops[i] + el.offsetHeight - reach) };
   });
-  const first = narrow
-    ? min(stays[0].start - innerHeight * 0.15, innerHeight * READ)
-    : innerHeight / 2;
-  marks = [{ start: first, end: first }, ...stays];
+  marks = [{ start: reach, end: reach }, ...stays];
 }
 
 /** How far along the trip the scroll is: 0 is the whole globe, 1 the first place. */
 function progress() {
-  const y = scrollY + innerHeight * (narrow ? READ : 0.5);
+  const y = scrollY + innerHeight * (narrow ? 1 : 0.5);
   const i = marks.findLastIndex((m) => y >= m.start);
   if (i < 0) return 0;
   if (i === marks.length - 1 || y <= marks[i].end) return i;
@@ -223,6 +230,7 @@ function progress() {
 // ---- Drawing
 
 function draw(now: number) {
+  shown = now;
   const i = min(floor(now), cameras.length - 1);
   const t = now - i;
   const from = cameras[i];
@@ -232,8 +240,12 @@ function draw(now: number) {
   const back = i ? sin(t * Math.PI) * min(0.42, angle(from.aim, to.aim) * 0.5) : 0;
   const radius = R * exp(log(from.zoom) * (1 - t) + log(to.zoom) * t) * (1 - back);
   const cx = narrow ? W / 2 : W * 0.69;
-  // On a phone the top of it has scrolled away, so the middle is that of what is left.
-  const cy = (H + max(0, -sky.getBoundingClientRect().top)) / 2;
+  // On a phone the whole globe is under the opening words, and each place is above its own. On the way it dips
+  // into the gap between them, so the trip is not behind the words.
+  const low = max(H * 0.66, below + R + 16);
+  const high = H * 0.28;
+  const dip = i ? high + sin(t * Math.PI) * H * 0.3 : low + (high - low) * t;
+  const cy = narrow ? dip : H / 2;
   const flat = hypot(x, y);
   const [cl, sl, cp, sp] = [x / flat, y / flat, flat, z];
   painter?.paint([cl, sl, cp, sp], cx, cy, radius);
@@ -294,7 +306,7 @@ function draw(now: number) {
     const p = project(point);
     const here = s === round(now) - 1;
     const left = narrow ? 0 : W * 0.4;
-    const top = narrow ? cy * 2 - H + 8 : 90;
+    const top = narrow ? 8 : 90;
     names[s].hidden = !(p.depth > 0.12 && p.x > left && p.x < W - 8 && p.y > top && p.y < H - 8);
     names[s].style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
     if (here) names[s].setAttribute('aria-current', 'true');
@@ -320,7 +332,7 @@ function step() {
   frame = 0;
   const left = goal - now;
   now = still.matches || abs(left) < 0.0008 ? goal : now + left * 0.16;
-  draw(now);
+  if (now !== shown) draw(now);
   if (now !== goal) frame = requestAnimationFrame(step);
 }
 function follow() {
@@ -334,7 +346,13 @@ function reset() {
 }
 
 addEventListener('scroll', follow, { passive: true });
-addEventListener('resize', reset);
+addEventListener('resize', () => {
+  // A phone's bars come and go while it scrolls. The globe is still the same size, so it carries on.
+  const same = lines.clientWidth === W && lines.clientHeight === H;
+  if (!same) return reset();
+  measure();
+  follow();
+});
 addEventListener('pageshow', reset);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reset);
 new ResizeObserver(reset).observe(document.body);

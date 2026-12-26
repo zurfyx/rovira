@@ -32,8 +32,8 @@ The Work page is one flat list. The title of a row is what I worked on. On a wid
 it says which company that was, once, and the name stays while its jobs go by. The hairline reaches across
 only where the company changes. With no room for the column, each row says the company itself.
 
-On a phone the margin moves above its row, the side list goes away, and the globe stays at the top while
-the text passes under it.
+On a phone the margin moves above its row, the side list goes away, and the words of the map
+page pass over the globe, which travels in the gaps between places.
 
 ## Parts
 

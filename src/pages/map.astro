@@ -1,4 +1,5 @@
 ---
+import Item from '../components/Item.astro';
 import Title from '../components/Title.astro';
 import { newest, pages, places } from '../content/site.ts';
 import Page from '../layouts/Page.astro';
@@ -44,7 +45,9 @@ const visits = places.toReversed();
                 .map((e) => (
                   <li>
                     <span>{e.year}</span>
-                    <h3>{e.href ? <a href={e.href}>{e.title}</a> : e.title}</h3>
+                    <div>
+                      <Item item={e} />
+                    </div>
                   </li>
                 ))}
             </ul>
