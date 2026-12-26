@@ -171,7 +171,7 @@ let W = 0;
 let H = 0;
 let R = 0;
 let narrow = false;
-let colors = { ink: '', next: '', paper: '' };
+let colors = { ink: '', mark: '', paper: '' };
 /** Where on the page each camera is reached. */
 let marks: { start: number; end: number }[] = [];
 
@@ -188,7 +188,7 @@ function measure() {
   ctx.setTransform(pixels, 0, 0, pixels, 0, 0);
   const style = getComputedStyle(document.documentElement);
   const color = (name: string) => style.getPropertyValue(`--${name}`).trim();
-  colors = { ink: color('ink'), next: color('next'), paper: color('paper') };
+  colors = { ink: color('ink'), mark: color('mark'), paper: color('paper') };
   painter?.resize(pixels, color('dot'));
   // A place is "here" from where its link lands you until the end of its list, however long that is.
   const reach = innerHeight * (narrow ? 0.28 : 0.5);
@@ -265,7 +265,7 @@ function draw(now: number) {
   rings.forEach((all, s) => {
     const near = max(0, 1 - abs(now - 1 - s) * 2);
     ctx.lineWidth = 1 + near * 0.25;
-    ctx.strokeStyle = near ? colors.next : colors.ink;
+    ctx.strokeStyle = near ? colors.mark : colors.ink;
     all.forEach((ring, k) => {
       ctx.globalAlpha = max(0.2, near * (1 - k * 0.09));
       trace(ring);
@@ -283,7 +283,7 @@ function draw(now: number) {
     const done = min(1, max(0, now - 1 - k));
     if (!done) return;
     ctx.lineWidth = 2;
-    ctx.strokeStyle = colors.next;
+    ctx.strokeStyle = colors.mark;
     trace(route, done);
   });
   points.forEach((point, s) => {
@@ -298,7 +298,7 @@ function draw(now: number) {
     if (p.depth < 0) return;
     ctx.beginPath();
     ctx.arc(p.x, p.y, here ? 5.5 : 3.5, 0, TURN);
-    ctx.fillStyle = here ? colors.next : colors.ink;
+    ctx.fillStyle = here ? colors.mark : colors.ink;
     ctx.fill();
     ctx.lineWidth = 2;
     ctx.strokeStyle = colors.paper;

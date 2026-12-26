@@ -1,5 +1,6 @@
 ---
 import Columns from '../components/Columns.astro';
+import Drawing from '../components/Drawing.astro';
 import Figure from '../components/Figure.astro';
 import Item from '../components/Item.astro';
 import Row from '../components/Row.astro';
@@ -7,6 +8,7 @@ import Title from '../components/Title.astro';
 import { person, years } from '../content/site.ts';
 import Page from '../layouts/Page.astro';
 import { html } from '../lib/rich.ts';
+import '../styles/line.css';
 ---
 
 <Page id="home">
@@ -21,7 +23,7 @@ import { html } from '../lib/rich.ts';
       {years.map((y) => (
         <Row title={y.year} id={y.id} next={y.id === 'next'}>
           {y.events.map((e) => (
-            <li class:list={{ feature: e.picture, line: e.short }}>
+            <li class:list={{ feature: e.picture, line: e.short, drawn: e.drawing }}>
               {e.short ? (
                 <>
                   <h3>{e.href ? <a href={e.href}>{e.title}</a> : e.title}</h3> <p>{e.short}</p>
@@ -40,10 +42,14 @@ import { html } from '../lib/rich.ts';
                   {e.picture && <Figure id={e.picture} sizes="(min-width: 760px) 592px, 100vw" />}
                 </>
               )}
+              {e.drawing && <Drawing name={e.drawing} />}
             </li>
           ))}
         </Row>
       ))}
     </div>
   </Columns>
+  <script>
+    import '../scripts/line.ts';
+  </script>
 </Page>

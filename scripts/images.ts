@@ -26,7 +26,7 @@ const card = `
   h1 { margin: 0; font-family: 'Funnel Display'; font-weight: 700; letter-spacing: -.025em; line-height: .98; text-wrap: balance; }
   p { margin: 0; max-width: 760px; font-size: 36px; line-height: 1.4; color: #666a72; letter-spacing: -.01em; }
   span { white-space: nowrap; }
-  b { color: #0b7048; font-weight: 600; }
+  b { color: #0a6cc4; font-weight: 600; }
   div { display: flex; justify-content: space-between; align-items: flex-end; }
   img { width: 184px; border-radius: 50%; }`;
 

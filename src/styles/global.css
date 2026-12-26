@@ -20,7 +20,9 @@
   --text: #33363c;
   --quiet: #666a72;
   --line: #e6e3dc;
-  --next: #0b7048;
+  /* One blue, twice: words need it darker than drawings do. */
+  --next: #0a6cc4;
+  --mark: #3aa5f7;
   --dot: #7d8087;
   color-scheme: light dark;
 }
@@ -31,7 +33,8 @@
     --text: #c8cbd0;
     --quiet: #979ba4;
     --line: #2a2c31;
-    --next: #5fce9b;
+    --next: #7cc8ff;
+    --mark: #7cc8ff;
     --dot: #8d929c;
   }
 }

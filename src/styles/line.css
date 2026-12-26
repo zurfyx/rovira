@@ -1,0 +1,153 @@
+/* The home page's drawings, and the line that joins them. */
+.line-between,
+.drawing {
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+/* The script draws from its own corner, wherever that is. Behind the words, in case they ever meet. */
+.line-between {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  z-index: -1;
+}
+/* How big a drawing is, in rem. A stroke is one pixel at any size. */
+.drawing {
+  display: block;
+  height: calc(var(--high) * 1rem);
+  stroke-width: calc(100 / 16 / var(--high));
+}
+/* Drawn by the script, so nothing shows before the pen gets there. Without it, they are simply there. */
+@media (scripting: enabled) {
+  .drawing path {
+    visibility: hidden;
+  }
+}
+/* The ink is still wet behind the pen, and dries to the colour of the rest. */
+.line-between .wet,
+.drawing .wet {
+  stroke: color-mix(in oklab, var(--mark) var(--wet), var(--ink));
+}
+
+[data-draws='microphone'] {
+  --high: 7.2;
+  --right: 0.75;
+  --top: -1.2;
+}
+[data-draws='box'] {
+  --high: 6.8;
+  --right: -0.6;
+  --top: 0.2;
+}
+[data-draws='page'] {
+  --high: 6.2;
+  --right: -5.6;
+  --top: 2.2;
+}
+[data-draws='computer'] {
+  --high: 5.6;
+  --right: 0.4;
+  --top: 4.6;
+}
+[data-draws='message'] {
+  --high: 5.6;
+  --right: -6.6;
+  --top: -0.4;
+}
+[data-draws='table'] {
+  --high: 5;
+  --right: -1.6;
+  --top: 0.4;
+}
+[data-draws='video'] {
+  --high: 5.6;
+  --right: -6.8;
+  --top: -0.4;
+}
+[data-draws='bridge'] {
+  --high: 4;
+  --right: -2.2;
+  --top: -1.1;
+}
+[data-draws='wheel'] {
+  --high: 7.6;
+  --right: -5;
+  --top: -1.6;
+}
+[data-draws='cap'] {
+  --high: 5.6;
+  --right: -6.4;
+  --top: 2.8;
+}
+[data-draws='book'] {
+  --high: 6;
+  --right: -0.6;
+  --top: -0.4;
+}
+[data-draws='pin'] {
+  --high: 5.2;
+  --right: -4.6;
+  --top: 0.8;
+}
+[data-draws='screens'] {
+  --high: 5.6;
+  --right: -6.2;
+  --top: -1;
+}
+[data-draws='terminal'] {
+  --high: 6.4;
+  --right: -1.6;
+  --top: 0.2;
+}
+
+/* Beside the list where there is room, and the side list moves over for them. */
+@media (min-width: 1080px) {
+  .drawn {
+    position: relative;
+  }
+  .drawing {
+    position: absolute;
+    z-index: -1;
+    right: calc(var(--right) * 1rem);
+    top: calc(var(--top) * 1rem);
+  }
+  .drawn:not(.line) > :is(h3, p) {
+    max-width: 26rem;
+  }
+  .toc {
+    translate: 3.5rem 0;
+  }
+  /* A row with few words is still as tall as what is drawn beside it. */
+  .row:has([data-draws='message'], [data-draws='table'], [data-draws='video']) {
+    min-height: 7rem;
+  }
+  .row:has([data-draws='wheel']) {
+    min-height: 14.5rem;
+  }
+  .row:has([data-draws='screens']) {
+    min-height: 8rem;
+  }
+  .row:has([data-draws='terminal']) {
+    min-height: 9rem;
+  }
+}
+/* Under its event where there isn't. */
+@media (max-width: 1079px) {
+  .drawing {
+    margin: 1.1rem 12vw 1.3rem auto;
+  }
+  .line.drawn {
+    display: block;
+  }
+  .line.drawn > :is(h3, p) {
+    display: inline-block;
+    margin-right: 0.75rem;
+  }
+}
