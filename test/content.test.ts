@@ -14,6 +14,7 @@ import {
   years,
 } from '../src/content/site.ts';
 import { llms, markdown } from '../src/lib/markdown.ts';
+import { schema } from '../src/lib/schema.ts';
 
 const ids = Object.keys(pages) as PageId[];
 
@@ -94,4 +95,19 @@ test('the title of every page is its name, then mine', () => {
   for (const p of Object.values(rest)) expect(p.title).toBe(`${p.name} · ${person.name}`);
   expect(home.title).toContain(person.name);
   expect(fosdem.title).toContain(talk.title);
+});
+
+test('a date and time in the structured data is a whole one, with its timezone', () => {
+  // Google calls a day alone in these an "invalid datetime value".
+  const whole = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/;
+  const found: string[] = [];
+  JSON.stringify(schema, (key, value) => {
+    if (['dateModified', 'uploadDate', 'startDate', 'endDate'].includes(key)) {
+      expect(value, key).toMatch(whole);
+      expect(Date.parse(value), key).not.toBeNaN();
+      found.push(key);
+    }
+    return value;
+  });
+  expect(new Set(found).size).toBe(4);
 });

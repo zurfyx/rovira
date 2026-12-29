@@ -5,7 +5,8 @@ import { checked, counts, reputation, top } from '../data/answers.ts';
 import type { DrawingName } from '../lib/drawings.ts';
 
 export const ORIGIN = 'https://rovira.sh';
-export const UPDATED = '2026-12-24';
+/** When what the home page says about me last changed, with the timezone, as Google asks. */
+export const UPDATED = '2026-12-25T12:48:25-05:00';
 
 /** The code of this site. */
 export const REPO = 'https://github.com/zurfyx/rovira';
@@ -134,7 +135,7 @@ export const videos = [
     event: 'Meta Open Source',
     title: '3 questions with the Lexical open source team',
     text: 'An interview about what a text editor does and how Lexical is designed, with Maksim Harbacheuski.',
-    published: '2023-01-11',
+    published: '2023-01-11T12:02:13-08:00',
     date: 'Jan 2023',
     where: 'Online',
     youtube: 'Vpv0BYhhlak',
@@ -143,7 +144,7 @@ export const videos = [
     event: 'Google Summer of Code Demo Day',
     title: 'Geographical Memories',
     text: 'My project for the Physical Web, presented at the Liquid Galaxy LAB.',
-    published: '2017-09-05',
+    published: '2017-09-05T01:41:40-07:00',
     date: 'Sep 2017',
     where: 'Lleida',
     youtube: 'Ybi0d0ispVc',
