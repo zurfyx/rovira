@@ -99,7 +99,8 @@ looked worse than leaving them alone.
 
 The contact line has the places I use, and an email address for anyone without an account. npm is not in
 it, because it adds little to GitHub, nor Medium, because both articles there are on the Writing page. The
-Reddit link opens my posts.
+Reddit link opens my posts. The structured data of the home page also names my page on The Org, so that
+search engines tell me from others with my name. It is not in the line, because nobody reaches me there.
 
 A link goes to something worth reading. A product is named without one when its page says little.
 

@@ -1,4 +1,5 @@
 import {
+  alsoAt,
   answers,
   answerUrl,
   contact,
@@ -61,7 +62,7 @@ export const schema = {
         'Open source',
         'JavaScript',
       ],
-      sameAs: contact.map((c) => c.url),
+      sameAs: [...contact.map((c) => c.url), ...alsoAt],
     },
   },
   projects: collection(
