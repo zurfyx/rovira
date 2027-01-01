@@ -6,7 +6,7 @@ import type { DrawingName } from '../lib/drawings.ts';
 
 export const ORIGIN = 'https://rovira.sh';
 /** When what the home page says about me last changed, with the timezone, as Google asks. */
-export const UPDATED = '2026-12-25T12:48:25-05:00';
+export const UPDATED = '2027-01-01T10:38:45-05:00';
 
 /** The code of this site. */
 export const REPO = 'https://github.com/zurfyx/rovira';
@@ -32,6 +32,8 @@ export const contact = [
   { name: 'Stack Overflow', url: 'https://stackoverflow.com/users/2013580/gerard-rovira' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/gerard-rovira/' },
 ];
+/** Pages about me elsewhere that only the structured data names: I don't answer there. */
+export const alsoAt = ['https://theorg.com/org/meta/person/gerard-rovira-sanchez'];
 const [github, reddit, x, stackOverflow, linkedin] = contact.map((c) => `[${c.name}](${c.url})`);
 const EMAIL = 'gerard.rovira.sanchez@gmail.com';
 /** The end of every page. */
@@ -355,7 +357,7 @@ export const work: Job[] = [
     company: 'Serbert Informàtica',
     city: 'Lleida',
     part: 'Full stack developer',
-    text: 'My first job. I moved this accounting app from the desktop to the web.',
+    text: 'My first job was at Serbert Informàtica in Lleida, where I moved CorusCloud, an accounting app, from the desktop to the web.',
   },
 ];
 

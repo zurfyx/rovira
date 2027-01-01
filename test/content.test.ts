@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import {
   answerCount,
   answers,
+  contact,
   events,
   more,
   type PageId,
@@ -110,4 +111,16 @@ test('a date and time in the structured data is a whole one, with its timezone',
     return value;
   });
   expect(new Set(found).size).toBe(4);
+});
+
+test('the structured data has every profile of the contact line, and The Org', () => {
+  const { sameAs } = schema.home.mainEntity;
+  expect(sameAs).toEqual(expect.arrayContaining(contact.map((c) => c.url)));
+  expect(sameAs).toContain('https://theorg.com/org/meta/person/gerard-rovira-sanchez');
+});
+
+test('the first job on the Work page is a sentence that stands alone', () => {
+  const first = work.at(-1)!;
+  expect(first.text).toMatch(/^My first job /);
+  expect(first.text).toContain(`${first.company} in ${first.city}`);
 });
